@@ -1905,34 +1905,69 @@ html, body {
 }
 
 /* ============================================================================
-   인쇄 / PDF 저장 최적화
+   인쇄 / PDF 저장 최적화 (16:9 와이드스크린 슬라이드 규격)
    ============================================================================ */
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
+
 @media print {
   html, body {
+    width: 13.333in !important;
     height: auto !important;
     overflow: visible !important;
     background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .deck-topbar, .deck-footer, .speaker-notes-drawer, .modal-overlay, #confettiCanvas {
     display: none !important;
   }
   .deck-stage {
     position: static !important;
+    width: 13.333in !important;
+    height: auto !important;
     overflow: visible !important;
+    perspective: none !important;
   }
   .slide {
-    position: static !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 13.333in !important;
+    height: 7.5in !important;
+    padding: 26px 42px 20px !important;
     opacity: 1 !important;
     transform: none !important;
     pointer-events: auto !important;
-    page-break-after: always;
-    break-after: page;
-    min-height: 100vh;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .slide:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
   }
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+  .roadmap-path {
+    stroke-dashoffset: 0 !important;
+  }
+  .statute-fill.w-35 { width: 38% !important; background: linear-gradient(90deg, #004EA2, #00A3E0) !important; }
+  .statute-fill.w-60 { width: 62% !important; background: linear-gradient(90deg, #F59E0B, #EA580C) !important; }
+  .statute-fill.w-100 { width: 100% !important; background: linear-gradient(90deg, #DC2626, #9333EA) !important; }
+  .donut-seg-70 { stroke-dasharray: 395.84 565.48 !important; }
+  .donut-seg-30 { stroke-dasharray: 169.64 565.48 !important; }
+  .svg-gauge .fill { stroke-dashoffset: 452.38 !important; }
+  .aurora-orb { animation: none !important; }
+  .float-emblem { animation: none !important; }
+  .kinetic-gradient {
+    -webkit-text-fill-color: #38BDF8 !important;
+    color: #38BDF8 !important;
   }
 }
