@@ -55,3 +55,13 @@
   from = "/junggu-261121"
   to = "/archive.html"
   status = 200
+
+[[redirects]]
+  from = "/quiz-lecture"
+  to = "/policy-quiz-lecture.html"
+  status = 200
+
+[[redirects]]
+  from = "/policy-quiz-lecture"
+  to = "/policy-quiz-lecture.html"
+  status = 200

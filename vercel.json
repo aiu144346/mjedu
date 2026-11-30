@@ -12,6 +12,8 @@
     { "source": "/report", "destination": "/report.html" },
     { "source": "/lecture", "destination": "/party-rules-lecture.html" },
     { "source": "/party-rules-lecture", "destination": "/party-rules-lecture.html" },
+    { "source": "/quiz-lecture", "destination": "/policy-quiz-lecture.html" },
+    { "source": "/policy-quiz-lecture", "destination": "/policy-quiz-lecture.html" },
     { "source": "/archive", "destination": "/archive.html" },
     { "source": "/junggu-261121", "destination": "/archive" }
   ]

@@ -39,6 +39,8 @@ const PRETTY_ROUTES = {
   '/report': '/report.html',
   '/lecture': '/party-rules-lecture.html',
   '/party-rules-lecture': '/party-rules-lecture.html',
+  '/quiz-lecture': '/policy-quiz-lecture.html',
+  '/policy-quiz-lecture': '/policy-quiz-lecture.html',
   '/archive': '/archive.html',
   '/junggu-261121': '/archive.html'
 };

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>깨어있는 당원의 힘! 정강·당헌·당규 퀴즈 챌린지 강의 슬라이드 | 울산광역시당 교육연수위원회</title>
+  <meta name="description" content="더불어민주당 2026.08.11 최신 개정 강령·당헌·당규 퀴즈 챌린지 인터랙티브 모션 강의 슬라이드 · 울산광역시당 교육연수위원회 정우진 위원장" />
+  <meta name="theme-color" content="#0A192F" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/policy-quiz-lecture.css?v=20261201_1" />
+</head>
+<body>
+  <!-- 컨페티 파티클 캔버스 -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- =========================================================================
+       상단 발표자 컨트롤 바
+       ========================================================================= -->
+  <header class="deck-topbar">
+    <a href="policy-quiz.html" class="topbar-brand" title="퀴즈 챌린지 앱으로 이동">
+      <img src="더불어민주당 로고.png" alt="더불어민주당 로고" class="topbar-logo" />
+      <span class="topbar-title">정강·당헌·당규 퀴즈 챌린지 강의안</span>
+      <span class="topbar-badge">INTERACTIVE</span>
+    </a>
+
+    <nav class="module-nav" aria-label="강의 모듈 바로가기">
+      <button type="button" class="module-pill active" data-target-module="intro" data-start-slide="0">도입</button>
+      <button type="button" class="module-pill" data-target-module="m1" data-start-slide="3">모듈1. Lv.1~2 예습</button>
+      <button type="button" class="module-pill" data-target-module="m2" data-start-slide="7">모듈2. Lv.3~4 핵심룰</button>
+      <button type="button" class="module-pill" data-target-module="m3" data-start-slide="12">모듈3. 실전 챌린지</button>
+      <button type="button" class="module-pill" data-target-module="outro" data-start-slide="14">마무리·인증서</button>
+    </nav>
+
+    <div class="topbar-tools">
+      <button type="button" id="btnToggleNotes" class="tool-btn" title="발표자 대본 (S)">📝 대본</button>
+      <button type="button" id="btnOpenQrModal" class="tool-btn" title="수강생 접속 QR (Q)">📱 QR</button>
+      <button type="button" id="btnToggleSound" class="tool-btn active" title="효과음 켜기/끄기 (M)">🔊</button>
+      <button type="button" id="btnFireConfetti" class="tool-btn" title="축하 컨페티 발사 (C)">🎉</button>
+      <a href="policy-quiz.html" target="_blank" class="tool-btn primary">🏆 퀴즈 앱 ↗</a>
+      <button type="button" id="btnOpenOverview" class="tool-btn" title="전체 16장 목차 (G)">🗺️</button>
+      <button type="button" id="btnPrintDeck" class="tool-btn" title="PDF 인쇄">🖨️</button>
+      <button type="button" id="btnFullscreen" class="tool-btn" title="전체화면 (F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       메인 슬라이드 스테이지 (총 16장 · 하이브리드 테마)
+       ========================================================================= -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ==================== SLIDE 01: 표지 (DARK) ==================== -->
+    <section class="slide slide-dark active" data-module="intro" data-kicker="INTRO" data-title="표지: 깨어있는 당원의 힘! 정강·당헌·당규 퀴즈 챌린지"
+      data-notes="환영 인사와 함께 오늘 강의가 단순 암기식이 아닌 '직접 참여하고 4단계 레벨과 인증서를 획득하는 인터랙티브 퀴즈 챌린지'임을 안내합니다. 마우스를 우측 배너에 올리면 3D 틸트 모션이 작동합니다.">
+      <div class="aurora-bg">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+      </div>
+      <div class="cover-grid">
+        <div>
+          <div class="cover-pill reveal d1">🌟 2026.08.11 최신 개정 강령·당헌·당규 원문 기반</div>
+          <h1 class="cover-title reveal d2">
+            깨어있는 당원의 힘!<br />
+            <span class="kinetic-gradient">정강·당헌·당규</span><br />
+            퀴즈 챌린지
+          </h1>
+          <p class="cover-desc reveal d3">
+            민주당의 7대 역사 정신과 5대 핵심 가치부터 당원소환·경선 룰·공천 검증까지!<br />
+            모션 그래픽과 실시간 퀴즈쇼로 즐겁게 익히고, 나의 당원 레벨 인증서를 발급받는 참여형 워크숍
+          </p>
+          <div class="cover-meta-row reveal d4">
+            <div class="cover-meta-chip">
+              <img src="JWJ_Profile_Image.png" alt="정우진 위원장" onerror="this.src='정우진1.jpg'" />
+              <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+            </div>
+            <div class="cover-meta-chip">🎯 총 48문항 · 4단계 레벨 시스템</div>
+          </div>
+        </div>
+
+        <div class="cover-visual-wrap reveal d3">
+          <div class="tilt-card" data-tilt>
+            <img src="assets/images/quiz/quiz_hero_banner.png" alt="정강정책·당헌당규 퀴즈 챌린지 배너" onerror="this.src='더불어민주당 로고.png'" />
+            <div class="cover-visual-caption">
+              실시간 콤보 보너스 · 즉각 조항 해설 · 공식 디지털 인증서 발급
+            </div>
+          </div>
+          <div class="floating-emblems">
+            <div class="float-emblem" title="Lv.1 새싹 당원">🌱</div>
+            <div class="float-emblem" title="Lv.2 핵심 당원">🌿</div>
+            <div class="float-emblem" title="Lv.3 정책 리더">🌳</div>
+            <div class="float-emblem" title="Lv.4 민주 마스터">👑</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 01 / 16 · 시작하려면 [Space] 또는 [→] 키를 누르세요</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: 강의 로드맵 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="intro" data-kicker="ORIENTATION" data-title="오늘의 강의 로드맵 & 4단계 미션"
+      data-notes="60분 기준 4단계 진행 흐름을 소개합니다. 각 스텝 카드를 클릭하면 강조 효과가 나타나며, 강사님이 오늘의 핵심 목표를 짚어줄 수 있습니다.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">ORIENTATION · 60분 참여형 워크숍</div>
+          <h2 class="slide-title">오늘의 강의 로드맵 &amp; 핵심 미션</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 02</span>
+      </div>
+      <div class="slide-body">
+        <div class="roadmap-svg-wrap reveal d1">
+          <svg viewBox="0 0 1000 44" width="100%" height="44" aria-hidden="true">
+            <defs>
+              <linearGradient id="roadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="35%" stop-color="#00A3E0" />
+                <stop offset="70%" stop-color="#004EA2" />
+                <stop offset="100%" stop-color="#7C3AED" />
+              </linearGradient>
+            </defs>
+            <line x1="60" y1="22" x2="940" y2="22" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round" />
+            <line class="roadmap-path" x1="60" y1="22" x2="940" y2="22" stroke="url(#roadGrad)" stroke-width="6" stroke-linecap="round" />
+            <circle cx="120" cy="22" r="10" fill="#10B981" />
+            <circle cx="375" cy="22" r="10" fill="#00A3E0" />
+            <circle cx="630" cy="22" r="10" fill="#004EA2" />
+            <circle cx="885" cy="22" r="10" fill="#7C3AED" />
+          </svg>
+        </div>
+
+        <div class="grid-4">
+          <div class="step-card reveal d1 selected">
+            <span class="step-badge">STEP 01 · 10분</span>
+            <h3>플랫폼 오리엔테이션</h3>
+            <p>퀴즈 챌린지의 3가지 도전 모드, 48문항 균형 출제 원리, 4단계 레벨 체계 이해</p>
+          </div>
+          <div class="step-card reveal d2">
+            <span class="step-badge">STEP 02 · 15분</span>
+            <h3>Lv.1~2 핵심 예습</h3>
+            <p>7대 역사정신, 5대 핵심가치, 윤리규범·징계시효 정복 + <strong>라이브 미니퀴즈 #1</strong></p>
+          </div>
+          <div class="step-card reveal d3">
+            <span class="step-badge">STEP 03 · 15분</span>
+            <h3>Lv.3~4 고난도 룰</h3>
+            <p>당원소환제, 의결기구·비대위, 전당대회 70:30, 공천 감산율 + <strong>라이브 미니퀴즈 #2</strong></p>
+          </div>
+          <div class="step-card reveal d4">
+            <span class="step-badge">STEP 04 · 20분</span>
+            <h3>전원 동시 실전 &amp; 인증서</h3>
+            <p>스마트폰 QR 접속으로 10분 실전 챌린지 도전 → 공식 디지털 인증서 발급 &amp; 공유</p>
+          </div>
+        </div>
+
+        <div class="info-banner reveal d5">
+          <div>
+            <strong>🎯 오늘의 목표:</strong> 딱딱한 법전 암기를 넘어, <strong>4단계 인터랙티브 퀴즈</strong>로 내 권리와 당의 원칙을 즐겁게 체득하고 <strong>공식 디지털 인증서</strong>를 완성합니다!
+          </div>
+          <span style="font-size: 1.8rem;">🏆</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 02 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: 플랫폼 구조 & 3가지 모드 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="intro" data-kicker="PLATFORM OVERVIEW" data-title="정밀 데이터셋 & 3가지 도전 모드"
+      data-notes="숫자 카운트업 모션을 보며 총 48문항, 4개 레벨, 보기 편향 제거(정답 A·B·C·D 각 25% 균등 배분)의 완성도를 강조합니다. 현장 실습에서는 시간 여건에 맞춰 스피드 10문항 또는 종합 진단 20문항을 선택하게 합니다.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">PLATFORM OVERVIEW</div>
+          <h2 class="slide-title">48문항 정밀 데이터셋 &amp; 3가지 도전 모드</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 03</span>
+      </div>
+      <div class="slide-body">
+        <div class="stat-strip reveal d1">
+          <div class="stat-box">
+            <div class="stat-num" data-countup="48" data-suffix="문항">0문항</div>
+            <div class="stat-label">2026.08.11 개정판 정밀 문항</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-countup="4" data-suffix="단계">0단계</div>
+            <div class="stat-label">새싹 · 핵심 · 정책리더 · 마스터</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-countup="25" data-suffix="%">0%</div>
+            <div class="stat-label">A·B·C·D 정답 완벽 균등 배분</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-countup="100" data-suffix="%">0%</div>
+            <div class="stat-label">원문 조항 근거 즉각 해설</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="mode-showcase-card featured reveal d2">
+            <span class="mode-tag blue">추천 대표 코스</span>
+            <div class="mode-icon-lg">🏆</div>
+            <h3>종합 레벨 진단 (20문항)</h3>
+            <p>초급 5 + 중급 5 + 상급 5 + 마스터 5문항을 단계별로 통과하며 나의 최종 당원 등급을 정밀 진단받는 공식 코스입니다.</p>
+          </div>
+          <div class="mode-showcase-card reveal d3">
+            <span class="mode-tag green">빠른 2분 코스</span>
+            <div class="mode-icon-lg">⚡</div>
+            <h3>스피드 10문항 챌린지</h3>
+            <p>전체 난이도에서 무작위 10문항을 추출해 빠르게 풀고 연속 정답(콤보) 보너스를 겨루는 현장 워밍업 추천 모드입니다.</p>
+          </div>
+          <div class="mode-showcase-card reveal d4">
+            <span class="mode-tag purple">집중 트레이닝</span>
+            <div class="mode-icon-lg">📚</div>
+            <h3>핵심 15문항 학습 모드</h3>
+            <p>강령·윤리규범·당헌·당규의 핵심 15문항을 집중 풀이하고, 오답 노트를 통해 취약 조항을 완벽히 복습합니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 03 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: Lv.1 7대 역사정신 타임라인 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="m1" data-kicker="MODULE 1 · LV.1 새싹 당원" data-title="민주당이 계승하는 7대 역사 정신"
+      data-notes="타임라인의 7개 버튼을 순서대로 클릭하며 강령 전문에 명시된 7대 역사 정신을 짚어줍니다. 특히 마지막 '빛의 혁명'이 최신 개정 강령에 포함된 핵심 출제 포인트임을 강조하세요.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">MODULE 1 · 🌱 LV.1 새싹 당원 핵심 족보</div>
+          <h2 class="slide-title">강령 전문이 계승하는 7대 역사 정신</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 04</span>
+      </div>
+      <div class="slide-body">
+        <div class="history-timeline reveal d1" id="historyTimeline">
+          <!-- JS 렌더링 -->
+        </div>
+
+        <div class="history-detail-stage reveal d2" id="historyDetailStage">
+          <div class="history-big-num" id="historyBigNum"><span>01</span>1919</div>
+          <div>
+            <div style="font-size: 0.82rem; font-weight: 800; color: #00A3E0; margin-bottom: 4px;" id="historyStageSub">강령 전문 제1계승 정신</div>
+            <h3 style="font-size: 1.45rem; font-weight: 900; color: #0A192F; margin-bottom: 8px;" id="historyStageTitle">대한민국임시정부 자주독립정신</h3>
+            <p style="font-size: 1rem; line-height: 1.65; color: #334155;" id="historyStageDesc">
+              대한민국 헌법과 민주공화국의 뿌리인 임시정부의 자주독립·국민주권 정신을 계승합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="action-strip reveal d3">
+          <span style="font-size: 0.88rem; color: #475569;">💡 각 시대를 클릭하거나 오른쪽 버튼으로 순차 재생해 보세요.</span>
+          <button type="button" class="pill-action-btn" id="btnNextHistory">다음 역사 정신 보기 ➔</button>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 04 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: Lv.1 5대 핵심가치 3D 플립 카드 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="m1" data-kicker="MODULE 1 · LV.1 새싹 당원" data-title="더불어민주당 5대 핵심 가치 (3D 플립)"
+      data-notes="수강생들에게 '모두 함께 잘사는 행복한 나라를 위한 5대 가치가 무엇일까요?' 질문한 뒤, 카드를 하나씩 클릭해 3D 회전으로 정답을 공개하세요. 우측 하단 '전체 뒤집기' 버튼도 활용할 수 있습니다.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">MODULE 1 · 🌱 LV.1 새싹 당원 핵심 족보</div>
+          <h2 class="slide-title">강령의 5대 핵심 가치 — 카드를 클릭해 뒤집어 보세요</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 05</span>
+      </div>
+      <div class="slide-body">
+        <div class="flip-grid-5">
+          <div class="flip-card reveal d1">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="value-emoji">⚖️</div>
+                <h3>01. 공정</h3>
+                <span class="tap-hint">클릭하여 확인 ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h4>공정 (Fairness)</h4>
+                <p>특권과 반칙을 없애고 기회와 과정이 정의로운 공정한 대한민국을 실현합니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card reveal d2">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="value-emoji">🌿</div>
+                <h3>02. 생명</h3>
+                <span class="tap-hint">클릭하여 확인 ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h4>생명 (Life)</h4>
+                <p>국민의 생명과 안전을 최우선으로 지키며 기후위기 대응과 생태 존중 사회를 만듭니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card reveal d3">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="value-emoji">🤝</div>
+                <h3>03. 포용</h3>
+                <span class="tap-hint">클릭하여 확인 ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h4>포용 (Inclusion)</h4>
+                <p>격차와 차별을 해소하고 사회적 약자와 함께 연대하는 튼튼한 기본사회를 구축합니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card reveal d4">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="value-emoji">🚀</div>
+                <h3>04. 번영</h3>
+                <span class="tap-hint">클릭하여 확인 ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h4>번영 (Prosperity)</h4>
+                <p>혁신성장과 공정경제를 통해 지속 가능하고 모두가 함께 나누는 경제적 번영을 이룹니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card reveal d5">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="value-emoji">🕊️</div>
+                <h3>05. 평화</h3>
+                <span class="tap-hint">클릭하여 확인 ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h4>평화 (Peace)</h4>
+                <p>한반도의 항구적 평화 체제 구축과 호혜적 남북 협력으로 평화로운 미래를 엽니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-strip reveal d5">
+          <span style="font-size: 0.9rem; font-weight: 700; color: #004EA2;">📌 암기 팁: <strong>공 · 생 · 포 · 번 · 평</strong> (공정, 생명, 포용, 번영, 평화)</span>
+          <button type="button" class="pill-action-btn" id="btnFlipAllValues">🔄 5장 전체 뒤집기</button>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 05 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: Lv.2 윤리규범 & 징계시효 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="m1" data-kicker="MODULE 1 · LV.2 핵심 당원" data-title="윤리심판원 징계 5단계 & 징계시효"
+      data-notes="당규 제7호 윤리심판원 규정의 핵심인 징계 5단계와 징계시효를 비교합니다. 특히 성범죄는 징계시효가 없고(무제한), 성희롱·성폭력 2차 가해도 엄중 징계 대상임을 강조하세요.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">MODULE 1 · 🌿 LV.2 핵심 당원 핵심 족보</div>
+          <h2 class="slide-title">윤리심판원 징계 5단계 &amp; 징계시효 비교</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 06</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="reveal d1">
+            <h3 style="font-size: 1.05rem; font-weight: 900; color: #0A192F; margin-bottom: 12px;">⚖️ 징계 처분 5단계 (중징계 → 경징계)</h3>
+            <div class="ladder-stack">
+              <div class="ladder-item lvl-5"><strong>5단계 · 제명</strong><span style="font-size: 0.82rem; color: #991B1B; font-weight: 700;">당적 박탈 (최고 수위)</span></div>
+              <div class="ladder-item lvl-4"><strong>4단계 · 당원자격정지</strong><span style="font-size: 0.82rem; color: #9A3412; font-weight: 700;">일정 기간 당원 권리 정지</span></div>
+              <div class="ladder-item lvl-3"><strong>3단계 · 당직자격정지</strong><span style="font-size: 0.82rem; color: #92400E; font-weight: 700;">당직 수행 자격 정지</span></div>
+              <div class="ladder-item lvl-2"><strong>2단계 · 당직직위해제</strong><span style="font-size: 0.82rem; color: #075985; font-weight: 700;">보유 당직 직위 해제</span></div>
+              <div class="ladder-item lvl-1"><strong>1단계 · 경고</strong><span style="font-size: 0.82rem; color: #475569; font-weight: 700;">서면·구두 엄중 주의</span></div>
+            </div>
+          </div>
+
+          <div class="statute-bar-card reveal d2">
+            <h3 style="font-size: 1.05rem; font-weight: 900; color: #0A192F;">⏳ 당규 제7호 징계시효 타임라인</h3>
+            <div class="statute-row">
+              <div class="statute-label-row">
+                <span>일반 징계 사유</span>
+                <span style="color: #004EA2;">3년</span>
+              </div>
+              <div class="statute-track"><div class="statute-fill w-35"></div></div>
+            </div>
+
+            <div class="statute-row">
+              <div class="statute-label-row">
+                <span>기타 성비위 사유</span>
+                <span style="color: #D97706;">5년</span>
+              </div>
+              <div class="statute-track"><div class="statute-fill w-60"></div></div>
+            </div>
+
+            <div class="statute-row">
+              <div class="statute-label-row">
+                <span>성범죄 (성폭력 등)</span>
+                <span style="color: #DC2626;">시효 없음 (∞ 무관용)</span>
+              </div>
+              <div class="statute-track"><div class="statute-fill w-100"></div></div>
+            </div>
+
+            <div style="margin-top: 8px; padding: 14px; border-radius: 14px; background: #FEF2F2; border: 1px solid #FECACA; font-size: 0.88rem; line-height: 1.55; color: #7F1D1D;">
+              <strong>🚨 퀴즈 핵심 포인트:</strong> 성희롱·성폭력 사건의 <strong>2차 가해 행위자</strong> 역시 무관용 원칙에 따라 엄중 징계 대상입니다.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 06 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: 🔥 라이브 미니 퀴즈 #1 (DARK) ==================== -->
+    <section class="slide slide-dark" data-module="m1" data-kicker="LIVE QUIZ SHOW #1" data-title="현장 라이브 미니 퀴즈 #1 (초급·중급 각 1문항)"
+      data-notes="실제 48문항 데이터셋에서 초급 1문항(ID 1)과 중급 1문항(ID 16)을 현장 수강생과 함께 풀어봅니다. 타이머 버튼을 눌러 15초 카운트다운을 시작한 뒤, 수강생들이 외치는 번호를 클릭해 보세요! 정답 시 컨페티와 해설이 즉시 나타납니다.">
+      <div class="aurora-bg">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+      </div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">🔥 LIVE QUIZ ARENA · ROUND 1</div>
+          <h2 class="slide-title">현장 라이브 미니 퀴즈 #1 — 초급 · 중급 대표 문항</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 07</span>
+      </div>
+      <div class="slide-body">
+        <div class="live-quiz-shell reveal d1" id="liveQuizRound1" data-quiz-ids="1,16">
+          <!-- JS 동적 렌더링 -->
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 07 / 16 · 시연 문항 1~2 / 4 (초급·중급)</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: Lv.3 당원소환제 원형 게이지 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="m2" data-kicker="MODULE 2 · LV.3 정책 리더" data-title="당원소환투표 서명 요건 (당규 제30조)"
+      data-notes="우측 3개의 직위 탭(전국단위 / 시·도당위원장 / 지역위원장)을 클릭하면 좌측 원형 게이지가 20% → 25% → 30%로 부드럽게 움직입니다. '단위가 작아질수록 서명 비율이 5%씩 올라간다(20-25-30)'는 규칙을 알려주세요.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">MODULE 2 · 🌳 LV.3 정책 리더 핵심 족보</div>
+          <h2 class="slide-title">당원주권의 핵심: 당원소환투표 서명 요건 (당규 제30조)</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="gauge-layout">
+          <div class="gauge-ring-card reveal d1">
+            <svg class="svg-gauge" viewBox="0 0 220 220">
+              <defs>
+                <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#004EA2" />
+                  <stop offset="100%" stop-color="#00A3E0" />
+                </linearGradient>
+              </defs>
+              <circle class="track" cx="110" cy="110" r="90"></circle>
+              <circle class="fill" id="recallGaugeCircle" cx="110" cy="110" r="90"></circle>
+            </svg>
+            <div class="gauge-center-text">
+              <div class="gauge-pct" id="recallGaugePct">20%</div>
+              <div class="gauge-sub" id="recallGaugeLabel">전국 권리당원 서명</div>
+            </div>
+            <p id="recallGaugeNote" style="font-size: 0.88rem; color: #334155; text-align: center; line-height: 1.5; background: #F0F7FF; padding: 10px 14px; border-radius: 12px;">
+              ※ 추가 조건: 각 시·도당별 권리당원 10% 이상 충족 필요
+            </p>
+          </div>
+
+          <div class="recall-tabs reveal d2" id="recallTabs">
+            <button type="button" class="recall-tab active" data-pct="20" data-label="전국 권리당원 20% 이상" data-note="※ 추가 조건: 전국단위 선출직당직자는 각 시·도별 권리당원 10% 이상 서명도 함께 충족해야 합니다.">
+              <h4>🏛️ 전국단위 선출직당직자 — 20% 이상</h4>
+              <p>당대표·최고위원 등 전국 단위 선출직 대상 (시·도별 10% 동시 충족)</p>
+            </button>
+            <button type="button" class="recall-tab" data-pct="25" data-label="시·도당 권리당원 25% 이상" data-note="※ 울산광역시당 등 광역 시·도당위원장 소환 시 해당 시·도당 권리당원 100분의 25 이상 서명이 필요합니다.">
+              <h4>🏢 시·도당위원장 — 25% 이상</h4>
+              <p>해당 시·도당 소속 권리당원의 100분의 25 이상 서명으로 소환 청구</p>
+            </button>
+            <button type="button" class="recall-tab" data-pct="30" data-label="지역위 권리당원 30% 이상" data-note="※ 지역위원장 소환 시 해당 지역위원회 소속 권리당원 100분의 30 이상 서명이 필요합니다.">
+              <h4>📍 지역위원장 — 30% 이상</h4>
+              <p>해당 지역위원회 소속 권리당원의 100분의 30 이상 서명으로 소환 청구</p>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 08 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: Lv.3 당 대의·의결기구 피라미드 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="m2" data-kicker="MODULE 2 · LV.3 정책 리더" data-title="당 대의·의결기구 위계 & 비상대책위원회"
+      data-notes="피라미드의 4개 기구를 위에서 아래로 클릭하면서 각 기구의 위상과 권한을 설명합니다. 특히 전국당원대회의 명칭 개정(종전 전국대의원대회)과 비상대책위원회 구성 권한이 '중앙위원회'에 있음을 강조하세요.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">MODULE 2 · 🌳 LV.3 정책 리더 핵심 족보</div>
+          <h2 class="slide-title">당의 대의·의결기구 위계 &amp; 비대위 설치 요건</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 09</span>
+      </div>
+      <div class="slide-body">
+        <div class="pyramid-layout">
+          <div class="pyramid-stack reveal d1" id="pyramidStack">
+            <button type="button" class="pyramid-tier active" data-org="national">👑 전국당원대회 (최고 대의기관)</button>
+            <button type="button" class="pyramid-tier" data-org="central">🏛️ 중앙위원회 (수임기관 · 비대위 의결)</button>
+            <button type="button" class="pyramid-tier" data-org="affairs">📋 당무위원회 (당무 심의·의결)</button>
+            <button type="button" class="pyramid-tier" data-org="supreme">⚡ 최고위원회 (상설 최고 집행기관)</button>
+          </div>
+
+          <div class="pyramid-detail-card reveal d2" id="pyramidDetailCard">
+            <!-- JS 동적 업데이트 -->
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 09 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: Lv.4 전당대회 70:30 도넛 차트 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="m2" data-kicker="MODULE 2 · LV.4 민주 마스터" data-title="전당대회 경선 반영 비율 & 결선투표제"
+      data-notes="도넛 차트가 70:30으로 그려지는 모션을 보여주며 당헌 제25조의 핵심을 설명합니다. 대의원·권리당원 70%, 국민여론조사 30%이며, 당대표 선거 과반 미달 시 결선투표제가 적용됩니다.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">MODULE 2 · 👑 LV.4 민주 마스터 핵심 족보</div>
+          <h2 class="slide-title">전당대회 선출 비율 (당헌 제25조) &amp; 결선투표제</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="donut-layout">
+          <div class="donut-card reveal d1">
+            <svg class="donut-svg" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="90" fill="none" stroke="#E2E8F0" stroke-width="26"></circle>
+              <circle class="donut-seg-70" cx="110" cy="110" r="90"></circle>
+              <circle class="donut-seg-30" cx="110" cy="110" r="90"></circle>
+            </svg>
+            <div style="display: flex; gap: 18px; font-size: 0.9rem; font-weight: 800;">
+              <span style="color: #004EA2;">● 대의원·권리당원 70%</span>
+              <span style="color: #00A3E0;">● 국민여론조사 30%</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;" class="reveal d2">
+            <div class="step-card" style="cursor: default;">
+              <span class="step-badge">당헌 제25조</span>
+              <h3>당원 주권 강화 반영 비율 (70 : 30)</h3>
+              <p>전국당원대회 당대표·최고위원 선출 시 <strong>대의원 및 권리당원 유효투표 100분의 70</strong>, <strong>국민여론조사 100분의 30</strong>을 합산 반영합니다.</p>
+            </div>
+
+            <div class="step-card" style="cursor: default;">
+              <span class="step-badge">2025.06.13 신설</span>
+              <h3>당대표 결선투표제 도입</h3>
+              <p>1차 투표에서 <strong>유효투표의 과반수 득표자가 없을 경우</strong>, 상위 1·2위 후보자를 대상으로 결선투표를 실시하여 당대표의 민주적 정당성을 높입니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 10 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: Lv.4 공천 평가 감산율 계산기 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="m2" data-kicker="MODULE 2 · LV.4 민주 마스터" data-title="선출직 평가 하위자 & 탈당 경력자 감산율"
+      data-notes="좌측 조건 버튼을 클릭하면 우측 전광판에서 원점수 100점이 실제 감산 점수로 즉시 계산됩니다. 하위 10%(-30%), 하위 10~20%(-20%), 탈당·공천불복(-25%) 수치를 직관적으로 각인시켜 주세요.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">MODULE 2 · 👑 LV.4 민주 마스터 핵심 족보</div>
+          <h2 class="slide-title">공천 경선 감산율 시뮬레이터 (당헌 제100조)</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 11</span>
+      </div>
+      <div class="slide-body">
+        <div class="calc-layout">
+          <div class="calc-controls reveal d1" id="penaltyControls">
+            <h3 style="font-size: 1rem; font-weight: 900; color: #0A192F; margin-bottom: 4px;">👇 해당 조건을 클릭해 실제 득표 반영 점수를 확인하세요</h3>
+            <button type="button" class="penalty-btn active" data-rate="0" data-desc="감산 사유 없음 — 경선 득표수 100% 온전 반영">
+              <span>✅ 일반 후보자 (감산 없음)</span>
+              <span>0%</span>
+            </button>
+            <button type="button" class="penalty-btn" data-rate="20" data-desc="선출직 공직자 평가 하위 10% 초과 ~ 20% 이하 해당 시 20% 감산">
+              <span>⚠️ 평가 하위 10% ~ 20%</span>
+              <span style="color: #D97706;">-20%</span>
+            </button>
+            <button type="button" class="penalty-btn" data-rate="25" data-desc="과거 탈당 경력자 및 공천 불복 경력자 일괄 25% 감산">
+              <span>🚫 탈당 · 공천불복 경력자</span>
+              <span style="color: #EA580C;">-25%</span>
+            </button>
+            <button type="button" class="penalty-btn" data-rate="30" data-desc="현역 국회의원 선출직 공직자 평가 하위 10% 이하 해당 시 30% 감산">
+              <span>🚨 평가 하위 10% 이하</span>
+              <span style="color: #DC2626;">-30%</span>
+            </button>
+          </div>
+
+          <div class="calc-result-board reveal d2">
+            <div style="font-size: 0.88rem; font-weight: 700; color: #94A3B8;">경선 원득표 100점 기준 최종 반영 점수</div>
+            <div class="calc-score-big" id="calcFinalScore">100점</div>
+            <div style="font-size: 1rem; font-weight: 800; color: #FDE68A;" id="calcPenaltyBadge">적용 감산율: 0%</div>
+            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.82); line-height: 1.55; max-width: 340px;" id="calcPenaltyDesc">
+              감산 사유 없음 — 경선 득표수 100% 온전 반영
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 11 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: 🔥 라이브 미니 퀴즈 #2 (DARK) ==================== -->
+    <section class="slide slide-dark" data-module="m2" data-kicker="LIVE QUIZ SHOW #2" data-title="현장 라이브 미니 퀴즈 #2 (상급·마스터 각 1문항)"
+      data-notes="이번엔 고난도 상급 1문항(ID 25)과 마스터 1문항(ID 37)을 함께 풉니다. 방금 배운 전국당원대회와 70:30 비율을 복습하며 현장 분위기를 최고조로 끌어올리세요.">
+      <div class="aurora-bg">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+      </div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">🔥 LIVE QUIZ ARENA · ROUND 2</div>
+          <h2 class="slide-title">현장 라이브 미니 퀴즈 #2 — 상급 · 마스터 대표 문항</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 12</span>
+      </div>
+      <div class="slide-body">
+        <div class="live-quiz-shell reveal d1" id="liveQuizRound2" data-quiz-ids="25,37">
+          <!-- JS 동적 렌더링 -->
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 12 / 16 · 시연 문항 3~4 / 4 (상급·마스터)</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: 4단계 레벨업 진화 시뮬레이터 (DARK) ==================== -->
+    <section class="slide slide-dark" data-module="m3" data-kicker="MODULE 3 · LEVEL SYSTEM" data-title="4단계 마스터 레벨업 & 콤보 시뮬레이터"
+      data-notes="각 레벨 버튼을 클릭할 때마다 엠블럼이 진화하고 레벨업 사운드가 재생됩니다. '오늘 최소 Lv.3 정책 리더, 그리고 Lv.4 민주 마스터에 도전해 봅시다!'라고 독려해 주세요.">
+      <div class="aurora-bg">
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+      </div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">MODULE 3 · LEVEL EVOLUTION</div>
+          <h2 class="slide-title">4단계 당원 레벨 체계 &amp; 콤보 보너스 미리보기</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 13</span>
+      </div>
+      <div class="slide-body">
+        <div class="level-sim-grid reveal d1" id="levelSimGrid">
+          <button type="button" class="level-sim-btn active" data-tier="0">
+            <div style="font-size: 2rem;">🌱</div>
+            <div style="font-weight: 900; margin-top: 6px;">Lv.1 새싹 당원</div>
+            <div style="font-size: 0.78rem; opacity: 0.78;">역사뿌리 · 5대가치</div>
+          </button>
+          <button type="button" class="level-sim-btn" data-tier="1">
+            <div style="font-size: 2rem;">🌿</div>
+            <div style="font-weight: 900; margin-top: 6px;">Lv.2 핵심 당원</div>
+            <div style="font-size: 0.78rem; opacity: 0.78;">윤리규범 · 징계시효</div>
+          </button>
+          <button type="button" class="level-sim-btn" data-tier="2">
+            <div style="font-size: 2rem;">🌳</div>
+            <div style="font-weight: 900; margin-top: 6px;">Lv.3 정책 리더</div>
+            <div style="font-size: 0.78rem; opacity: 0.78;">당원소환 · 대의기구</div>
+          </button>
+          <button type="button" class="level-sim-btn" data-tier="3">
+            <div style="font-size: 2rem;">👑</div>
+            <div style="font-weight: 900; margin-top: 6px;">Lv.4 민주 마스터</div>
+            <div style="font-size: 0.78rem; opacity: 0.78;">경선룰 · 공천감산율</div>
+          </button>
+        </div>
+
+        <div class="level-stage-display reveal d2">
+          <div class="level-emblem-orb" id="levelEmblemOrb" style="background: linear-gradient(135deg, #10B981, #059669);">🌱</div>
+          <div>
+            <div style="font-size: 0.84rem; font-weight: 800; color: #7DD3FC;" id="levelSimKicker">TIER 1 · 초급 단계</div>
+            <h3 style="font-size: 1.6rem; font-weight: 900; margin: 4px 0 8px;" id="levelSimTitle">새싹 당원</h3>
+            <p style="font-size: 0.98rem; line-height: 1.6; color: rgba(255,255,255,0.88);" id="levelSimDesc">
+              강령 전문의 7대 역사정신, 5대 가치, 당헌 총칙과 당원의 기본 권리·의무를 정밀 이해한 새싹 당원입니다.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 13 / 16 · 각 레벨 카드를 클릭해 진화 모션을 시연하세요</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: 📱 수강생 전원 동시 챌린지 QR + 타이머 (DARK) ==================== -->
+    <section class="slide slide-dark" data-module="m3" data-kicker="LIVE CHALLENGE" data-title="수강생 전원 스마트폰 실전 챌린지 (QR 접속)"
+      data-notes="이제 수강생 전원에게 스마트폰 카메라로 좌측 QR 코드를 스캔하게 하고, 닉네임 입력 후 '스피드 10문항' 또는 '종합 진단 20문항'에 도전하게 합니다. 우측 타이머(5분/10분)를 작동시켜 현장 몰입감을 높여주세요.">
+      <div class="aurora-bg">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-3"></div>
+      </div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">📱 LIVE CHALLENGE · 지금 바로 도전하세요!</div>
+          <h2 class="slide-title">수강생 전원 동시 퀴즈 챌린지 타임</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 14</span>
+      </div>
+      <div class="slide-body">
+        <div class="qr-challenge-grid">
+          <div class="qr-frame-card reveal d1">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://aiu144346.github.io/mjedu/policy-quiz.html" alt="정강정책·당헌당규 퀴즈 챌린지 QR 코드" />
+            <div style="font-weight: 900; font-size: 1.05rem; color: #004EA2;">📱 카메라로 스캔하여 즉시 접속</div>
+            <div style="font-size: 0.78rem; color: #475569; margin: 6px 0 12px; word-break: break-all;">https://aiu144346.github.io/mjedu/policy-quiz.html</div>
+            <button type="button" class="pill-action-btn" id="btnCopyQuizUrl">🔗 주소 복사하기</button>
+          </div>
+
+          <div class="big-timer-box reveal d2">
+            <div style="font-size: 0.9rem; font-weight: 800; color: #BAE6FD;">⏱️ 현장 실전 풀이 카운트다운</div>
+            <div class="big-timer-digits" id="challengeTimerDisplay">10:00</div>
+            <div class="timer-btn-row">
+              <button type="button" class="tool-btn primary" id="btnTimerStart">▶ 시작 / 일시정지</button>
+              <button type="button" class="tool-btn" data-set-min="3">3분</button>
+              <button type="button" class="tool-btn" data-set-min="5">5분</button>
+              <button type="button" class="tool-btn" data-set-min="10">10분</button>
+              <button type="button" class="tool-btn" id="btnTimerReset">↺ 리셋</button>
+            </div>
+            <div style="margin-top: 18px; text-align: left; font-size: 0.9rem; line-height: 1.65; color: rgba(255,255,255,0.86); background: rgba(0,0,0,0.22); padding: 14px 18px; border-radius: 14px;">
+              <strong>✅ 참여 순서:</strong><br />
+              1) QR 스캔 → 2) 본인 성명/닉네임 입력 → 3) <strong>종합 20문항</strong> 또는 <strong>스피드 10문항</strong> 선택 → 4) 완료 후 <strong>디지털 인증서</strong> 화면 캡처·공유!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 14 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: 3D 홀로그램 디지털 인증서 미리보기 (LIGHT) ==================== -->
+    <section class="slide slide-light" data-module="outro" data-kicker="OUTRO · CERTIFICATE" data-title="공식 디지털 인증서 발급 & 오답노트 복습"
+      data-notes="실전 풀이를 마친 수강생들에게 디지털 인증서 발급·PDF 저장·카카오톡 공유 방법과 하단 오답 노트 복습 기능을 안내합니다. 좌측 인증서 카드에 마우스를 올리면 3D 홀로그램 효과가 작동합니다.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">OUTRO · DIGITAL CERTIFICATE</div>
+          <h2 class="slide-title">공식 디지털 인증서 발급 &amp; 오답노트 복습 가이드</h2>
+        </div>
+        <span class="slide-num-badge">SLIDE 15</span>
+      </div>
+      <div class="slide-body">
+        <div class="cert-holo-wrap">
+          <div class="holo-cert-card reveal d1" data-tilt>
+            <div style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; color: #004EA2; text-align: center;">DEMOCRATIC PARTY OF KOREA · ULSAN EDUCATION COMMITTEE</div>
+            <h3 style="font-size: 1.6rem; font-weight: 900; text-align: center; color: #0A192F; letter-spacing: 0.2em; margin: 10px 0 14px;">마 스 터 인 증 서</h3>
+            <div style="text-align: center; font-size: 1.25rem; font-weight: 900; color: #004EA2; margin-bottom: 10px;">홍길동 당원 동지</div>
+            <div style="text-align: center; margin-bottom: 14px;">
+              <span style="display: inline-block; padding: 5px 14px; border-radius: 999px; background: linear-gradient(135deg, #7C3AED, #4338CA); color: #FFF; font-size: 0.82rem; font-weight: 800;">
+                👑 최종 등급: 민주 마스터 (마스터 레벨 이수)
+              </span>
+            </div>
+            <p style="font-size: 0.85rem; line-height: 1.6; color: #334155; text-align: center; margin-bottom: 18px;">
+              위 사람은 더불어민주당의 강령·당헌·당규(2026.08.11 개정판)에 대한<br />
+              깊은 정책적 이해와 주권 의식을 갖추고 퀴즈 챌린지를 우수하게 수료하였으므로<br />
+              본 공식 디지털 인증서를 수여합니다.
+            </p>
+            <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #CBD5E1; padding-top: 12px;">
+              <div style="font-size: 0.78rem; color: #64748B;">인증번호: MJE-2026-MASTER</div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="text-align: right;">
+                  <div style="font-size: 0.84rem; font-weight: 900; color: #0A192F;">울산광역시당 교육연수위원회</div>
+                  <div style="font-size: 0.82rem; font-weight: 800; color: #004EA2;">위원장 정우진</div>
+                </div>
+                <div class="cert-red-seal-mini">교육연수<br />위원장인</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;" class="reveal d2">
+            <div class="step-card" style="cursor: default;">
+              <span class="step-badge">기능 01</span>
+              <h3>💬 카카오톡 · SNS 즉시 공유</h3>
+              <p>결과 화면의 공유 버튼으로 지역위원회 단톡방에 나의 당원 레벨과 인증 점수를 자랑할 수 있습니다.</p>
+            </div>
+            <div class="step-card" style="cursor: default;">
+              <span class="step-badge">기능 02</span>
+              <h3>🖨️ 인쇄 / PDF 영구 보관</h3>
+              <p>A4 규격에 최적화된 인증서 인쇄 및 PDF 저장을 원클릭으로 지원합니다.</p>
+            </div>
+            <div class="step-card" style="cursor: default;">
+              <span class="step-badge">기능 03</span>
+              <h3>📝 맞춤형 오답 노트 자동 생성</h3>
+              <p>틀린 문항만 따로 모아 관련 강령·당헌·당규 조항 해설을 한눈에 복습할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 15 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: 마무리 & Q&A 피날레 (DARK) ==================== -->
+    <section class="slide slide-dark" data-module="outro" data-kicker="FINALE & Q&A" data-title="마무리 및 질의응답 (AI 자문관 연계)"
+      data-notes="수강생들의 참여에 감사를 전하고, '축하 컨페티 발사' 버튼(또는 C 키)으로 피날레를 장식하세요. 궁금한 조항은 언제든 '민주당헌 365 AI 자문관'으로 3초 만에 검색할 수 있음을 안내하며 마무리합니다.">
+      <div class="aurora-bg">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+      </div>
+      <div class="slide-body" style="align-items: center; text-align: center; gap: 22px;">
+        <div class="cover-pill reveal d1" style="margin-bottom: 0;">👏 수고하셨습니다 · Q&amp;A</div>
+        <h2 class="cover-title reveal d2" style="margin-bottom: 0;">
+          깨어있는 당원이<br />
+          <span class="kinetic-gradient">승리하는 민주당</span>을 만듭니다!
+        </h2>
+        <p class="cover-desc reveal d3" style="max-width: 680px; margin-bottom: 0;">
+          오늘 퀴즈 챌린지에서 익힌 강령·당헌·당규를 일상 속 당원 활동에서 실천해 보세요.<br />
+          궁금한 조항이 생길 때는 언제든 <strong>민주당헌 365 AI 자문관</strong>이 24시간 함께합니다.
+        </p>
+
+        <div class="reveal d4" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+          <button type="button" class="tool-btn primary" id="btnFinaleConfetti" style="padding: 12px 22px; font-size: 0.96rem;">🎉 피날레 축하 컨페티 발사!</button>
+          <a href="policy-quiz.html" target="_blank" class="tool-btn" style="padding: 12px 20px; font-size: 0.96rem;">🏆 퀴즈 챌린지 바로가기 ↗</a>
+          <a href="party-rules-bot.html" target="_blank" class="tool-btn" style="padding: 12px 20px; font-size: 0.96rem;">🤖 민주당헌 365 AI 자문관 ↗</a>
+        </div>
+
+        <div class="cover-meta-chip reveal d5" style="margin-top: 8px;">
+          <img src="JWJ_Profile_Image.png" alt="정우진 위원장" onerror="this.src='정우진1.jpg'" />
+          <span>더불어민주당 울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>울산광역시당 교육연수위원회 · 정우진 위원장</span>
+        <span>SLIDE 16 / 16 · 감사합니다!</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       하단 컨트롤 바
+       ========================================================================= -->
+  <footer class="deck-footer">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="nav-controls">
+      <button type="button" class="nav-btn" id="btnPrev">← 이전</button>
+      <span class="slide-counter" id="slideCounter">01 / 16</span>
+      <button type="button" class="nav-btn" id="btnNext">다음 →</button>
+    </div>
+
+    <div class="shortcut-hints">
+      <span><kbd>←</kbd><kbd>→</kbd> 이동</span>
+      <span><kbd>G</kbd> 목차</span>
+      <span><kbd>S</kbd> 대본</span>
+      <span><kbd>Q</kbd> QR</span>
+      <span><kbd>C</kbd> 컨페티</span>
+      <span><kbd>F</kbd> 전체화면</span>
+    </div>
+  </footer>
+
+  <!-- 발표자 대본(Speaker Notes) 오버레이 -->
+  <aside class="speaker-notes-drawer" id="speakerNotesDrawer">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <strong style="color: #7DD3FC; font-size: 0.86rem;">📝 발표자 대본 &amp; 진행 가이드</strong>
+      <button type="button" class="modal-close" id="btnCloseNotes" aria-label="대본 닫기">✕</button>
+    </div>
+    <p id="speakerNotesText" style="font-size: 0.92rem; line-height: 1.6;"></p>
+  </aside>
+
+  <!-- 전체 16장 목차 모달 -->
+  <div class="modal-overlay" id="modalOverview">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>🗺️ 전체 슬라이드 목차 (16장)</strong>
+        <button type="button" class="modal-close" data-close-modal>✕</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- 즉석 QR 모달 (단축키 Q) -->
+  <div class="modal-overlay" id="modalQr">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <strong>📱 수강생 퀴즈 챌린지 접속 QR</strong>
+        <button type="button" class="modal-close" data-close-modal>✕</button>
+      </div>
+      <div style="padding: 24px;">
+        <div style="background: #FFF; padding: 16px; border-radius: 18px; display: inline-block; margin-bottom: 14px;">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://aiu144346.github.io/mjedu/policy-quiz.html" alt="퀴즈 챌린지 QR" style="width: 220px; height: 220px; display: block;" />
+        </div>
+        <div style="font-size: 0.92rem; font-weight: 800; color: #7DD3FC; margin-bottom: 6px;">깨어있는 당원의 힘! 정강·당헌·당규 퀴즈 챌린지</div>
+        <div style="font-size: 0.78rem; color: #94A3B8; word-break: break-all;">https://aiu144346.github.io/mjedu/policy-quiz.html</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: 실제 48문항 데이터셋 연동 -->
+  <script src="js/policy-quiz-data.js?v=20261121_master"></script>
+  <script src="js/policy-quiz-lecture.js?v=20261201_1"></script>
+</body>
+</html>
