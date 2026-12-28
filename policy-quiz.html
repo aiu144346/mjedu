@@ -8,16 +8,18 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mjedu.vercel.app/policy-quiz" />
   <meta property="og:title" content="민주 정강정책·당헌당규 퀴즈 챌린지 · 4단계 레벨 진단 & 공식 인증서" />
   <meta property="og:description" content="재미있게 풀고 마스터하는 더불어민주당 강령·당헌·당규! 나의 당원 레벨을 진단하고 인증서를 발급받으세요. 기획·제작: 정우진" />
-  <meta property="og:image" content="assets/images/quiz/quiz_hero_banner.png" />
+  <meta property="og:image" content="https://mjedu.vercel.app/assets/images/quiz/quiz_hero_banner.png" />
+  <link rel="canonical" href="https://mjedu.vercel.app/policy-quiz" />
 
-  <!-- Pretendard Font -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  
-  <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/policy-quiz.css?v=20261105_deepseek_1" />
+  <!-- Pretendard Dynamic Subset Font (Fast Mobile Loading) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+
+  <!-- Quiz Standalone CSS (Decoupled from style.css) -->
+  <link rel="stylesheet" href="css/policy-quiz.css?v=20261228_mobile_p4" />
 
   <style>
     /* 캔버스 파티클 레이어 */
@@ -52,6 +54,9 @@
         </div>
       </a>
 
+      <!-- 큰글씨 모드 토글 (시니어 친화 접근성) -->
+      <button type="button" class="quiz-textsize-btn" id="btnTextSizeHeader" aria-label="글씨 크기 전환" aria-pressed="false" title="큰글씨 모드 켜기/끄기">가+</button>
+
       <!-- 제작자 배지 -->
       <div class="quiz-creator-badge" title="기획 및 제작: 정우진">
         <img src="JWJ_Profile_Image.png" alt="정우진 부원장" onerror="this.src='김민석대표.jpg'" />
@@ -81,6 +86,16 @@
         </div>
       </div>
       <button type="button" class="drawer-close-btn" id="btnQuizCloseDrawer" aria-label="메뉴 닫기">✕</button>
+    </div>
+
+    <div class="drawer-utility">
+      <button type="button" class="drawer-font-btn" id="btnTextSizeDrawer" aria-pressed="false">
+        <span class="drawer-font-icon">가+</span>
+        <span class="drawer-font-text">
+          <strong>큰글씨 모드</strong>
+          <small>시니어 친화 확대 보기 (115%)</small>
+        </span>
+      </button>
     </div>
 
     <nav class="drawer-nav">
@@ -182,8 +197,11 @@
             id="playerNameInput"
             class="name-input-field"
             placeholder="예: 홍길동 당원 (입력하지 않으면 '당원 동지'로 발급)"
-            maxlength="20"
+            maxlength="20" autocomplete="name" enterkeyhint="done"
           />
+          <button type="button" class="mobile-quick-start-btn" data-start-mode="diagnostic">
+            20문항 바로 시작 ➔
+          </button>
         </div>
       </div>
 
@@ -299,6 +317,7 @@
               <span id="arenaComboCount">2연속 정답!</span>
             </div>
             <div class="arena-score-chip" id="arenaScoreChip">점수: 0점</div>
+            <button type="button" class="arena-sound-btn" id="btnToggleSound" aria-label="효과음 끄기" aria-pressed="false" title="효과음 켜기/끄기">🔊</button>
           </div>
         </div>
 
@@ -412,8 +431,11 @@
           <button type="button" class="cert-action-btn" id="btnKakaoShare" style="background: #FEE500; color: #191919; font-weight: 800; border: none; box-shadow: 0 4px 12px rgba(254, 229, 0, 0.4);">
             💬 카카오톡 / 모바일 결과 공유
           </button>
-          <button type="button" class="cert-action-btn btn-primary" id="printCertBtn">
-            🖨️ 인증서 인쇄 / PDF 저장
+          <button type="button" class="cert-action-btn btn-primary" id="downloadCertBtn">
+            📥 인증서 이미지(PNG) 저장
+          </button>
+          <button type="button" class="cert-action-btn btn-secondary" id="printCertBtn">
+            🖨️ 인쇄 / PDF 저장
           </button>
           <button type="button" class="cert-action-btn btn-secondary" id="copyShareBtn">
             🔗 퀴즈 링크 복사
@@ -461,7 +483,7 @@
 
   <!-- Scripts -->
   <script src="js/policy-quiz-data.js?v=20261121_master"></script>
-  <script src="js/policy-quiz.js?v=20261121_master"></script>
+  <script src="js/policy-quiz.js?v=20261228_mobile_p4"></script>
   <!-- 모바일 하단 플로팅 퀵 탭바 (Mobile Floating App Switcher) -->
   <nav class="mobile-app-switcher" id="mobileAppSwitcher" aria-label="모바일 하단 네비게이션">
     <a href="index.html" class="switcher-tab">

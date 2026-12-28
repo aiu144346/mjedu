@@ -10,8 +10,21 @@
   // --- Sound Effects via Web Audio API (No external assets required) ---
   class SoundController {
     constructor() {
-      this.enabled = true;
+      let saved = true;
+      try {
+        const v = localStorage.getItem('mjedu_quiz_sound');
+        if (v === 'off') saved = false;
+      } catch (e) {}
+      this.enabled = saved;
       this.audioCtx = null;
+    }
+
+    toggle() {
+      this.enabled = !this.enabled;
+      try {
+        localStorage.setItem('mjedu_quiz_sound', this.enabled ? 'on' : 'off');
+      } catch (e) {}
+      return this.enabled;
     }
 
     init() {
@@ -161,9 +174,13 @@
       this.maxCombo = 0;
       this.userAnswers = [];
       this.currentLevelTier = 1;
+      this.quizInProgress = true;
+      this.quizInProgress = false;
+      this.lastCertMeta = null;
 
       this.initDom();
       this.bindEvents();
+      this.initAccessibilityAndSound();
       this.renderCheatSheet();
     }
 
@@ -241,6 +258,14 @@
         });
       }
 
+      // Download Certificate PNG button (pure Canvas, zero CORS/CDN dependency)
+      const downloadCertBtn = document.getElementById('downloadCertBtn');
+      if (downloadCertBtn) {
+        downloadCertBtn.addEventListener('click', () => {
+          this.downloadCertificatePng();
+        });
+      }
+
       // Print Certificate button
       const printCertBtn = document.getElementById('printCertBtn');
       if (printCertBtn) {
@@ -248,6 +273,30 @@
           window.print();
         });
       }
+
+      // Enter key to advance to next question when explanation drawer is open
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.key === 'Enter' &&
+          this.viewArena &&
+          this.viewArena.classList.contains('active') &&
+          this.arenaExplanationDrawer &&
+          this.arenaExplanationDrawer.classList.contains('open')
+        ) {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag !== 'BUTTON' && activeTag !== 'A' && activeTag !== 'INPUT') {
+            this.advanceNextQuestion();
+          }
+        }
+      });
+
+      // Accidental leave warning during active quiz
+      window.addEventListener('beforeunload', (e) => {
+        if (this.quizInProgress && this.userAnswers.length > 0) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
 
       // Copy Share Link button
       const copyShareBtn = document.getElementById('copyShareBtn');
@@ -266,6 +315,117 @@
       if (retryBtn) {
         retryBtn.addEventListener('click', () => {
           this.showView('lobby');
+        });
+      }
+
+      // Mobile drawer menu controls
+      const btnQuizMenu = document.getElementById('btnQuizMenu');
+      const btnQuizCloseDrawer = document.getElementById('btnQuizCloseDrawer');
+      const quizDrawerBackdrop = document.getElementById('quizDrawerBackdrop');
+      const quizMobileDrawer = document.getElementById('quizMobileDrawer');
+
+      const openDrawer = () => {
+        if (!quizMobileDrawer || !quizDrawerBackdrop) return;
+        quizMobileDrawer.classList.add('open');
+        quizDrawerBackdrop.classList.add('active');
+        document.body.classList.add('drawer-open');
+      };
+
+      const closeDrawer = () => {
+        if (!quizMobileDrawer || !quizDrawerBackdrop) return;
+        quizMobileDrawer.classList.remove('open');
+        quizDrawerBackdrop.classList.remove('active');
+        document.body.classList.remove('drawer-open');
+      };
+
+      if (btnQuizMenu) btnQuizMenu.addEventListener('click', openDrawer);
+      if (btnQuizCloseDrawer) btnQuizCloseDrawer.addEventListener('click', closeDrawer);
+      if (quizDrawerBackdrop) quizDrawerBackdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && quizMobileDrawer && quizMobileDrawer.classList.contains('open')) {
+          closeDrawer();
+        }
+      });
+
+      // Mobile share button (Web Share API with clipboard fallback)
+      const btnKakaoShare = document.getElementById('btnKakaoShare');
+      if (btnKakaoShare) {
+        btnKakaoShare.addEventListener('click', () => {
+          const shareUrl = window.location.href;
+          const shareTitle = '민주 정강정책·당헌당규 퀴즈 챌린지';
+          const scoreText = this.resultScoreVal ? this.resultScoreVal.textContent : '';
+          const accuracyText = this.resultAccuracyVal ? this.resultAccuracyVal.textContent : '';
+          const shareText = `${this.playerName}님의 퀴즈 결과: ${scoreText} (${accuracyText}) - 나의 당원 레벨도 진단해보세요!`;
+
+          if (navigator.share) {
+            navigator.share({
+              title: shareTitle,
+              text: shareText,
+              url: shareUrl
+            }).catch(() => {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(`${shareText}\n${shareUrl}`).then(() => {
+              alert('📋 결과와 퀴즈 링크가 복사되었습니다!\n카카오톡 채팅방에 붙여넣어 공유하세요.');
+            }).catch(() => {
+              alert(`${shareText}\n${shareUrl}`);
+            });
+          } else {
+            alert(`${shareText}\n${shareUrl}`);
+          }
+        });
+      }
+    }
+
+    initAccessibilityAndSound() {
+      // Restore large-text mode
+      const applyLargeText = (enabled) => {
+        document.documentElement.classList.toggle('quiz-large-text', enabled);
+        document.body.classList.toggle('large-text-mode', enabled);
+        ['btnTextSizeHeader', 'btnTextSizeDrawer'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.toggle('active', enabled);
+            el.setAttribute('aria-pressed', String(enabled));
+          }
+        });
+        const hBtn = document.getElementById('btnTextSizeHeader');
+        if (hBtn) hBtn.textContent = enabled ? '가-' : '가+';
+      };
+
+      let savedLarge = false;
+      try {
+        savedLarge = localStorage.getItem('mjedu_quiz_large_text') === 'on';
+      } catch (e) {}
+      applyLargeText(savedLarge);
+
+      const toggleLargeText = () => {
+        const next = !document.documentElement.classList.contains('quiz-large-text');
+        applyLargeText(next);
+        try {
+          localStorage.setItem('mjedu_quiz_large_text', next ? 'on' : 'off');
+        } catch (e) {}
+      };
+
+      ['btnTextSizeHeader', 'btnTextSizeDrawer'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', toggleLargeText);
+      });
+
+      // Sound toggle button
+      const soundBtn = document.getElementById('btnToggleSound');
+      const syncSoundBtn = () => {
+        if (!soundBtn) return;
+        const on = this.sound.enabled;
+        soundBtn.textContent = on ? '🔊' : '🔇';
+        soundBtn.classList.toggle('muted', !on);
+        soundBtn.setAttribute('aria-pressed', String(!on));
+        soundBtn.setAttribute('aria-label', on ? '효과음 끄기' : '효과음 켜기');
+      };
+      syncSoundBtn();
+      if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+          this.sound.toggle();
+          syncSoundBtn();
         });
       }
     }
@@ -475,17 +635,33 @@
         }
       });
 
-      // Score calculation
+      // Subtle haptic feedback on supported mobile devices
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(isCorrect ? 15 : [25, 40, 25]);
+      }
+
+      // Score calculation (combo bonus = combo * 5)
       const basePoints = 100 / this.activeQuestions.length;
       if (isCorrect) {
         this.combo++;
         if (this.combo > this.maxCombo) this.maxCombo = this.combo;
-        const comboBonus = (this.combo - 1) * 2;
+        const comboBonus = this.combo >= 2 ? this.combo * 5 : 0;
         this.score += Math.round(basePoints + comboBonus);
         this.sound.playCorrect();
       } else {
         this.combo = 0;
         this.sound.playWrong();
+      }
+
+      // Reflect updated score and combo immediately
+      if (this.arenaScoreChip) {
+        this.arenaScoreChip.textContent = `점수: ${this.score}점`;
+      }
+      if (this.combo >= 2) {
+        this.arenaComboChip.style.display = 'inline-flex';
+        this.arenaComboCount.textContent = `${this.combo}연속 정답! (+${this.combo * 5}보너스)`;
+      } else {
+        this.arenaComboChip.style.display = 'none';
       }
 
       this.userAnswers.push({
@@ -508,6 +684,11 @@
         <div><strong>📖 해설 (2026.08.11 강령·당헌·당규 근거):</strong><br>${q.explanation}</div>
       `;
       this.arenaExplanationDrawer.classList.add('open');
+      setTimeout(() => {
+        if (this.arenaExplanationDrawer) {
+          this.arenaExplanationDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 120);
     }
 
     advanceNextQuestion() {
@@ -521,6 +702,7 @@
 
     // --- Quiz Finished & Certificate Generation ---
     finishQuiz() {
+      this.quizInProgress = false;
       this.showView('result');
       fireConfetti();
       this.sound.playLevelUp();
@@ -572,6 +754,18 @@
       this.certDateText.textContent = `발행일: ${dateStr}`;
       this.certIdText.textContent = `인증번호: ${randomCertId}`;
 
+      this.lastCertMeta = {
+        name: this.playerName,
+        level: finalLevel,
+        badgeTitle: finalBadgeTitle,
+        icon: finalIcon,
+        color: finalColor,
+        dateStr,
+        certId: randomCertId,
+        score: this.score,
+        accuracy: `${correctCount}/${totalCount} (${accuracyPct}%)`
+      };
+
       // Review notes
       const wrongItems = this.userAnswers.filter((a) => !a.isCorrect);
       if (wrongItems.length === 0) {
@@ -584,15 +778,170 @@
         this.reviewNotesList.innerHTML = wrongItems
           .map(
             (item, idx) => `
-          <div class="review-q-item wrong-border">
-            <div class="review-q-title">Q${idx + 1}. [${item.category}] ${item.question}</div>
-            <div class="review-q-ans">✅ 정답: ${item.options[item.correctIndex]} (내가 고른 답: ${item.options[item.selectedIndex]})</div>
-            <div class="review-q-exp">📖 근거 해설: ${item.explanation}</div>
-          </div>
+          <details class="review-q-item wrong-border"${idx === 0 ? ' open' : ''}>
+            <summary class="review-q-summary">
+              <span>Q${idx + 1}. [${item.category}] ${item.question}</span>
+            </summary>
+            <div class="review-q-body">
+              <div class="review-q-ans">✅ 정답: ${item.options[item.correctIndex]} (내가 고른 답: ${item.options[item.selectedIndex]})</div>
+              <div class="review-q-exp">📖 근거 해설: ${item.explanation}</div>
+            </div>
+          </details>
         `
           )
           .join('');
       }
+    }
+
+    downloadCertificatePng() {
+      const meta = this.lastCertMeta || {
+        name: this.playerName || '당원 동지',
+        level: '초급',
+        badgeTitle: '새싹 당원',
+        icon: '🌱',
+        color: '#10B981',
+        dateStr: this.certDateText ? this.certDateText.textContent.replace(/^발행일:\s*/, '') : '',
+        certId: this.certIdText ? this.certIdText.textContent.replace(/^인증번호:\s*/, '') : 'MJE-2026',
+        score: this.score,
+        accuracy: ''
+      };
+
+      const canvas = document.createElement('canvas');
+      const W = 1200;
+      const H = 850;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const bg = ctx.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 680);
+      bg.addColorStop(0, '#FFFFFF');
+      bg.addColorStop(1, '#EEF5FF');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer gradient border
+      const borderGrad = ctx.createLinearGradient(0, 0, W, H);
+      borderGrad.addColorStop(0, '#0A192F');
+      borderGrad.addColorStop(0.5, '#004EA2');
+      borderGrad.addColorStop(1, '#00A3E0');
+      ctx.lineWidth = 22;
+      ctx.strokeStyle = borderGrad;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      // Inner hairline border
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(0, 78, 162, 0.25)';
+      ctx.strokeRect(46, 46, W - 92, H - 92);
+
+      const fontStack = 'Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+      ctx.textAlign = 'center';
+
+      // Top subtitle
+      ctx.fillStyle = '#004EA2';
+      ctx.font = `800 20px ${fontStack}`;
+      ctx.fillText('DEMOCRATIC PARTY OF KOREA · EDUCATION & TRAINING INSTITUTE', W / 2, 128);
+
+      // Main title
+      ctx.fillStyle = '#0A192F';
+      ctx.font = `900 58px ${fontStack}`;
+      ctx.fillText('마 스 터 인 증 서', W / 2, 212);
+
+      ctx.strokeStyle = '#0A192F';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 210, 232);
+      ctx.lineTo(W / 2 + 210, 232);
+      ctx.stroke();
+
+      // Recipient label + name
+      ctx.fillStyle = '#475569';
+      ctx.font = `600 22px ${fontStack}`;
+      ctx.fillText('도전자 성명', W / 2, 294);
+
+      ctx.fillStyle = '#004EA2';
+      ctx.font = `900 48px ${fontStack}`;
+      ctx.fillText(meta.name, W / 2, 356);
+
+      // Rank pill badge
+      const pillText = `${meta.icon} 최종 등급: ${meta.badgeTitle} (${meta.level} 레벨 이수)`;
+      ctx.font = `800 24px ${fontStack}`;
+      const pillW = Math.min(820, ctx.measureText(pillText).width + 64);
+      const pillH = 54;
+      const pillX = (W - pillW) / 2;
+      const pillY = 390;
+      ctx.fillStyle = meta.color || '#004EA2';
+      ctx.beginPath();
+      ctx.roundRect(pillX, pillY, pillW, pillH, 27);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(pillText, W / 2, pillY + 35);
+
+      // Statement lines
+      ctx.fillStyle = '#1E293B';
+      ctx.font = `600 25px ${fontStack}`;
+      const lines = [
+        '위 사람은 더불어민주당의 강령·당헌·당규(2026.08.11 최신 개정판)에 대한',
+        '깊은 정책적 이해와 민주당원으로서의 드높은 주권 의식을 갖추고',
+        '실시된 공식 퀴즈 챌린지 전 과정을 우수한 성적으로 수료하였으므로',
+        '본 디지털 인증서를 수여합니다.'
+      ];
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, W / 2, 502 + idx * 40);
+      });
+
+      // Divider
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(96, 668);
+      ctx.lineTo(W - 96, 668);
+      ctx.stroke();
+
+      // Footer left: date & ID
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#475569';
+      ctx.font = `700 22px ${fontStack}`;
+      ctx.fillText(`발행일: ${meta.dateStr}`, 104, 722);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = `600 18px ${fontStack}`;
+      ctx.fillText(`인증번호: ${meta.certId}`, 104, 756);
+
+      // Footer right: issuer
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#0A192F';
+      ctx.font = `900 26px ${fontStack}`;
+      ctx.fillText('더불어민주당 교육연수원 부원장 정우진', W - 208, 726);
+      ctx.fillStyle = '#475569';
+      ctx.font = `700 20px ${fontStack}`;
+      ctx.fillText('울산광역시당 교육연수위원회', W - 208, 758);
+
+      // Red seal stamp
+      ctx.save();
+      ctx.translate(W - 140, 732);
+      ctx.rotate((-8 * Math.PI) / 180);
+      ctx.strokeStyle = 'rgba(220, 38, 38, 0.88)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(-42, -42, 84, 84, 10);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.9)';
+      ctx.textAlign = 'center';
+      ctx.font = `900 20px ${fontStack}`;
+      ctx.fillText('교육연수', 0, -6);
+      ctx.fillText('부원장인', 0, 22);
+      ctx.restore();
+
+      // Trigger download
+      const safeName = (meta.name || 'member').replace(/[^a-zA-Z0-9가-힣_-]/g, '_');
+      const fileName = `민주퀴즈_인증서_${safeName}_${meta.certId}.png`;
+
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
   }
 

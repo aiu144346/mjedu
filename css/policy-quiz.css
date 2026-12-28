@@ -36,6 +36,17 @@
   --radius-xl: 28px;
 }
 
+html:has(body.quiz-body) {
+  font-size: 16px;
+}
+
+body.quiz-body,
+body.quiz-body *,
+body.quiz-body *::before,
+body.quiz-body *::after {
+  box-sizing: border-box;
+}
+
 body.quiz-body {
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
   background-color: var(--ice-blue);
@@ -46,6 +57,14 @@ body.quiz-body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body.quiz-body.drawer-open {
+  overflow: hidden;
 }
 
 /* 상단 글로벌 헤더 */
@@ -59,13 +78,13 @@ body.quiz-body {
 }
 
 .quiz-header-inner {
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .quiz-brand {
@@ -73,6 +92,7 @@ body.quiz-body {
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  min-width: 0;
 }
 
 .quiz-brand img.party-logo {
@@ -103,15 +123,17 @@ body.quiz-body {
 .quiz-creator-badge {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: linear-gradient(135deg, #0A192F 0%, #1B365D 100%);
   color: #ffffff;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   border: 1px solid rgba(0, 163, 224, 0.4);
   box-shadow: 0 2px 6px rgba(0, 78, 162, 0.15);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .quiz-creator-badge img {
@@ -129,17 +151,19 @@ body.quiz-body {
 .quiz-nav-links {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .quiz-nav-btn {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--navy-blue);
   text-decoration: none;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .quiz-nav-btn:hover {
@@ -237,7 +261,8 @@ body.quiz-body {
 .lobby-meta-box {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   font-size: 0.85rem;
@@ -396,12 +421,15 @@ body.quiz-body {
   background: var(--navy-blue);
   color: #fff;
   border: none;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.88rem;
   font-weight: 800;
   text-align: center;
   transition: background 0.2s ease;
+  margin-top: auto;
+  width: 100%;
+  cursor: pointer;
 }
 
 .mode-card:hover .mode-start-btn {
@@ -426,11 +454,13 @@ body.quiz-body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 
 .level-preview-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -442,22 +472,25 @@ body.quiz-body {
   background: var(--gray-50);
   border-radius: var(--radius-md);
   border: 1px solid var(--gray-200);
+  min-width: 0;
 }
 
 .level-chip-icon {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.1rem;
   color: #fff;
+  flex-shrink: 0;
 }
 
 .level-chip-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .level-chip-name {
@@ -558,26 +591,29 @@ body.quiz-body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   margin-bottom: 16px;
-  gap: 16px;
+  gap: 10px 16px;
 }
 
 .arena-level-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 800;
   color: #fff;
   background: var(--navy-blue);
+  white-space: nowrap;
 }
 
 .arena-stats-group {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 
 .arena-combo-chip {
@@ -925,7 +961,7 @@ body.quiz-body {
 
 .result-score-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   max-width: 560px;
   margin: 0 auto;
@@ -1044,6 +1080,7 @@ body.quiz-body {
 .cert-seal-group {
   text-align: right;
   position: relative;
+  padding-right: 72px;
 }
 
 .cert-issuer-title {
@@ -1061,8 +1098,9 @@ body.quiz-body {
 
 .cert-red-seal {
   position: absolute;
-  right: -10px;
-  bottom: -6px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
   width: 60px;
   height: 60px;
   border: 2.5px solid #DC2626;
@@ -1075,7 +1113,6 @@ body.quiz-body {
   font-size: 0.85rem;
   line-height: 1.1;
   text-align: center;
-  transform: rotate(-8deg);
   opacity: 0.85;
 }
 
@@ -1084,6 +1121,7 @@ body.quiz-body {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
 }
@@ -1250,12 +1288,13 @@ body.quiz-body {
   
   .cert-seal-group {
     text-align: center;
+    padding-right: 0;
   }
   
   .cert-red-seal {
     position: static;
-    margin: 8px auto 0;
-    transform: none;
+    margin: 10px auto 0;
+    transform: rotate(-6deg);
   }
   
   .quiz-arena-card {
@@ -1374,8 +1413,36 @@ body.quiz-body {
     width: 32px;
     height: 32px;
     font-size: 0.9rem;
-    margin-right: 12px;
     flex-shrink: 0;
+  }
+
+  .exp-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .exp-actions > span {
+    text-align: center;
+  }
+
+  .next-question-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+    font-size: 1rem;
+  }
+
+  .quiz-footer {
+    padding: 24px 16px calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-app-switcher {
+    max-width: calc(100vw - 24px);
+  }
+
+  .switcher-label {
+    white-space: nowrap;
   }
 
   /* 모바일 인증서 액션 바 */
@@ -1434,13 +1501,20 @@ body.quiz-body {
   justify-content: center;
 }
 
+@media (max-width: 1040px) and (min-width: 769px) {
+  .quiz-creator-badge {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .quiz-header {
-    height: 52px;
+    height: 56px;
   }
 
   .quiz-header-inner {
-    padding: 0 10px;
+    height: 100%;
+    padding: 0 12px;
     gap: 8px;
     width: 100%;
     justify-content: space-between;
@@ -1448,22 +1522,34 @@ body.quiz-body {
 
   .quiz-mobile-menu-btn {
     display: inline-flex;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
   }
 
   .quiz-brand {
     gap: 8px;
-    flex-shrink: 0;
+    flex: 1;
+    min-width: 0;
   }
 
   .quiz-brand img.party-logo {
     height: 26px;
     width: auto;
+    flex-shrink: 0;
+  }
+
+  .quiz-brand-text {
+    min-width: 0;
+    overflow: hidden;
   }
 
   .quiz-brand-title {
     font-size: 0.92rem;
-    white-space: nowrap !important;
-    letter-spacing: -0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.4px;
   }
 
   .quiz-brand-sub {
@@ -1474,7 +1560,7 @@ body.quiz-body {
     padding: 4px 8px;
     font-size: 0.72rem;
     gap: 5px;
-    white-space: nowrap !important;
+    white-space: nowrap;
     flex-shrink: 0;
   }
 
@@ -1485,6 +1571,20 @@ body.quiz-body {
 
   .quiz-nav-links {
     display: none !important;
+  }
+
+  .score-box {
+    padding: 10px 8px;
+  }
+
+  .score-box-val {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .quiz-creator-badge {
+    display: none;
   }
 }
 
@@ -1515,6 +1615,7 @@ body.quiz-body {
   top: 0;
   bottom: 0;
   left: 0;
+  right: auto;
   width: 310px;
   max-width: 85vw;
   background: #FFFFFF;
@@ -1646,10 +1747,372 @@ body.quiz-body {
 }
 
 .drawer-footer {
-  padding: 14px 18px;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid #E2E8F0;
   font-size: 0.72rem;
   color: #94A3B8;
   line-height: 1.4;
   background: #FAFAFA;
+}
+
+/* ==========================================================================
+   인쇄 / PDF 저장 최적화 (@media print)
+   ========================================================================== */
+@media print {
+  .quiz-header,
+  .quiz-footer,
+  .mobile-app-switcher,
+  .mobile-drawer,
+  .drawer-backdrop,
+  .result-header-card,
+  .cert-action-bar,
+  .review-notes-card,
+  .level-up-overlay,
+  #confettiCanvas {
+    display: none !important;
+  }
+
+  body.quiz-body {
+    background: #FFFFFF !important;
+    min-height: auto !important;
+  }
+
+  .quiz-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .digital-certificate {
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    margin: 0 auto;
+  }
+}
+
+
+/* ==========================================================================
+   PHASE 1~4: Standalone Reset, Large-Text Mode, First-Fold Lobby,
+   Arena Sticky Thumb-Zone, Sound Toggle, PNG Save & Review Accordion
+   ========================================================================== */
+
+/* Phase 1: Standalone reset (decoupled from style.css) */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+html.quiz-large-text {
+  font-size: 18.4px;
+}
+
+body.quiz-body a {
+  color: inherit;
+}
+
+body.quiz-body button {
+  font-family: inherit;
+}
+
+body.quiz-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Phase 2: Senior Large-Text Toggle Buttons */
+.quiz-textsize-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gray-200);
+  background: var(--white);
+  color: var(--navy-blue);
+  font-size: 0.85rem;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.quiz-textsize-btn:hover,
+.quiz-textsize-btn.active {
+  border-color: var(--party-blue);
+  background: var(--ice-blue);
+  color: var(--party-blue);
+}
+
+.drawer-utility {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gray-200);
+  background: #F8FAFC;
+}
+
+.drawer-font-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gray-200);
+  background: #FFFFFF;
+  color: var(--navy-deep);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.drawer-font-btn.active {
+  border-color: var(--party-blue);
+  background: #EFF6FF;
+}
+
+.drawer-font-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--ice-blue);
+  color: var(--party-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.drawer-font-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-font-text strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.drawer-font-text small {
+  font-size: 0.74rem;
+  color: var(--gray-600);
+}
+
+/* Phase 2: Mobile Quick-Start Button (hidden on desktop) */
+.mobile-quick-start-btn {
+  display: none;
+  background: linear-gradient(135deg, var(--party-blue) 0%, var(--navy-deep) 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  min-height: 52px;
+  width: 100%;
+  box-shadow: 0 6px 16px rgba(0, 78, 162, 0.25);
+  touch-action: manipulation;
+  transition: transform 0.15s ease;
+}
+
+.mobile-quick-start-btn:active {
+  transform: scale(0.98);
+}
+
+/* Phase 3: Sound Mute Toggle Button */
+.arena-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gray-200);
+  background: var(--white);
+  font-size: 1.05rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.arena-sound-btn:hover {
+  border-color: var(--party-blue);
+  background: var(--ice-blue);
+}
+
+.arena-sound-btn.muted {
+  opacity: 0.55;
+  background: var(--gray-100);
+}
+
+/* Phase 3: Fluid question title clamp & tactile feedback */
+.arena-question-title {
+  font-size: clamp(1.08rem, 3.8vw, 1.35rem);
+}
+
+.mode-card:active {
+  transform: scale(0.99);
+}
+
+/* Phase 4: Collapsible Review Notes Accordion */
+details.review-q-item {
+  padding: 0;
+  overflow: hidden;
+}
+
+details.review-q-item summary.review-q-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--navy-deep);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+details.review-q-item summary.review-q-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.review-q-item summary.review-q-summary::after {
+  content: '▾';
+  color: var(--gray-400);
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+details.review-q-item[open] summary.review-q-summary::after {
+  transform: rotate(180deg);
+  color: var(--party-blue);
+}
+
+.review-q-body {
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--gray-200);
+  padding-top: 10px;
+}
+
+/* Mobile-First Refinements (Phases 2 & 3) */
+@media (max-width: 768px) {
+  .quiz-main {
+    padding: 14px 12px 48px;
+  }
+
+  /* Phase 2: Compact First-Fold Hero */
+  .lobby-hero-card {
+    margin-bottom: 14px;
+    border-radius: 20px;
+  }
+
+  .lobby-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lobby-hero-content {
+    padding: 18px 18px 14px;
+  }
+
+  .lobby-pill-tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+  }
+
+  .lobby-hero-title {
+    font-size: clamp(1.38rem, 5.8vw, 1.7rem);
+    line-height: 1.28;
+    margin-bottom: 8px;
+  }
+
+  .lobby-hero-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .lobby-meta-box {
+    padding-top: 10px;
+    font-size: 0.78rem;
+  }
+
+  .lobby-hero-media {
+    padding: 0 16px 14px;
+  }
+
+  .lobby-hero-media img {
+    max-height: 128px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 14px;
+  }
+
+  .name-input-card {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+  }
+
+  .name-input-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .name-input-field {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom */
+    padding: 12px 14px;
+    min-height: 48px;
+  }
+
+  .mobile-quick-start-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quiz-textsize-btn {
+    min-width: 36px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+
+  /* Phase 3: Sticky bottom action bar in explanation drawer */
+  .arena-explanation-drawer {
+    padding: 16px 16px 10px;
+  }
+
+  .exp-actions {
+    position: sticky;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    background: #F8FAFC;
+    padding: 10px 0 4px;
+    border-top: 1px solid var(--gray-200);
+    margin-top: 8px;
+    z-index: 10;
+  }
+
+  .arena-sound-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Enforce min readable badge size */
+  .arena-category-tag,
+  .arena-combo-chip,
+  .mode-badge-tag,
+  .level-chip-sub {
+    font-size: 0.75rem;
+  }
 }
