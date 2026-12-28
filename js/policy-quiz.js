@@ -177,11 +177,18 @@
       this.quizInProgress = true;
       this.quizInProgress = false;
       this.lastCertMeta = null;
+      this.lastWrongQuestions = [];
+      this.storageKeys = {
+        seen: 'mjedu_quiz_seen_v2',
+        wrong: 'mjedu_quiz_wrong_v2',
+        stats: 'mjedu_quiz_stats_v2'
+      };
 
       this.initDom();
       this.bindEvents();
       this.initAccessibilityAndSound();
       this.renderCheatSheet();
+      this.updateLobbyProgressUI();
     }
 
     initDom() {
@@ -310,10 +317,35 @@
         });
       }
 
+      // Retry wrong-only button
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      if (retryWrongBtn) {
+        retryWrongBtn.addEventListener('click', () => {
+          this.startRetryWrongQuiz();
+        });
+      }
+
+      // Reset learning progress button
+      const btnResetProgress = document.getElementById('btnResetProgress');
+      if (btnResetProgress) {
+        btnResetProgress.addEventListener('click', () => {
+          if (confirm('출제 중복 방지 기록과 영역별 통계를 초기화할까요?')) {
+            try {
+              localStorage.removeItem(this.storageKeys.seen);
+              localStorage.removeItem(this.storageKeys.wrong);
+              localStorage.removeItem(this.storageKeys.stats);
+            } catch (e) {}
+            this.updateLobbyProgressUI();
+            alert('✅ 학습 기록이 초기화되었습니다. 모든 160문항이 새 라운드로 출제됩니다.');
+          }
+        });
+      }
+
       // Retry button
       const retryBtn = document.getElementById('retryBtn');
       if (retryBtn) {
         retryBtn.addEventListener('click', () => {
+          this.updateLobbyProgressUI();
           this.showView('lobby');
         });
       }
@@ -470,7 +502,97 @@
         .join('');
     }
 
-    // --- Quiz Setup ---
+    // --- Storage Helpers for 4-Layer Randomization ---
+    readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    writeJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    getDomain(q) {
+      if (q.domain) return q.domain;
+      const c = q.category || '';
+      if (c.startsWith('강령')) return '강령';
+      if (c.startsWith('윤리규범')) return '윤리규범';
+      if (c.startsWith('당규') || c.startsWith('특별당규')) return '당규';
+      return '당헌';
+    }
+
+    // Shuffle options A~D while keeping answerIndex accurate (skip position-dependent items)
+    prepareQuestion(q) {
+      const cloned = { ...q, domain: this.getDomain(q), options: [...q.options] };
+      if (cloned.noShuffleOptions) return cloned;
+      const joined = cloned.options.join(' ');
+      if (/모두\s*(옳|맞|틀|해당)|위\s*보기|①|②|③|④/.test(joined)) {
+        return cloned;
+      }
+      const indexed = cloned.options.map((text, idx) => ({ text, isCorrect: idx === cloned.answerIndex }));
+      const shuffled = this.shuffleArray(indexed);
+      cloned.options = shuffled.map((item) => item.text);
+      cloned.answerIndex = shuffled.findIndex((item) => item.isCorrect);
+      return cloned;
+    }
+
+    // Draw N questions prioritizing unseen IDs; automatically cycles seen pool when exhausted
+    pickWithAntiRepeat(pool, count, seenSet, excludeSet = new Set()) {
+      const available = pool.filter((q) => !excludeSet.has(q.id));
+      const unseen = this.shuffleArray(available.filter((q) => !seenSet.has(q.id)));
+      const seen = this.shuffleArray(available.filter((q) => seenSet.has(q.id)));
+      const picked = [...unseen, ...seen].slice(0, count);
+      picked.forEach((q) => excludeSet.add(q.id));
+      return picked;
+    }
+
+    updateLobbyProgressUI() {
+      const allQ = (this.data && this.data.questions) ? this.data.questions : [];
+      const total = allQ.length;
+      const totalEl = document.getElementById('lobbyTotalPoolText');
+      if (totalEl) totalEl.textContent = `총 ${total}문항 정밀 데이터셋`;
+
+      const seenIds = this.readJson(this.storageKeys.seen, []);
+      const validSeenCount = Math.min(total, new Set(seenIds.filter((id) => allQ.some((q) => q.id === id))).size);
+      const pct = total > 0 ? Math.round((validSeenCount / total) * 100) : 0;
+
+      const countEl = document.getElementById('lpCountText');
+      const fillEl = document.getElementById('lpBarFill');
+      if (countEl) countEl.textContent = `${total}문항 중 ${validSeenCount}문항 학습 (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const weakChip = document.getElementById('lpWeakChip');
+      if (weakChip) {
+        const stats = this.readJson(this.storageKeys.stats, {});
+        const domains = ['강령', '윤리규범', '당헌', '당규'];
+        let weakest = null;
+        let lowestRate = 101;
+        domains.forEach((d) => {
+          const s = stats[d];
+          if (s && s.total >= 2) {
+            const rate = Math.round((s.correct / s.total) * 100);
+            if (rate < lowestRate) {
+              lowestRate = rate;
+              weakest = { name: d, rate };
+            }
+          }
+        });
+        if (weakest) {
+          weakChip.style.display = 'inline-flex';
+          weakChip.textContent = `취약 영역: ${weakest.name} (${weakest.rate}%)`;
+        } else {
+          weakChip.style.display = 'none';
+        }
+      }
+    }
+
+    // --- Quiz Setup (4-Layer Stratified Randomization) ---
     startQuiz(mode) {
       this.currentMode = mode;
       const rawName = this.playerNameInput ? this.playerNameInput.value.trim() : '';
@@ -496,21 +618,75 @@
         return;
       }
 
+      const seenSet = new Set(this.readJson(this.storageKeys.seen, []));
+      const excludeSet = new Set();
+      let selected = [];
+
       if (mode === 'diagnostic') {
-        // 20-Question Diagnostic course: 5 Lv1 + 5 Lv2 + 5 Lv3 + 5 Lv4
-        const q1 = this.shuffleArray(allQ.filter((q) => q.level === '초급')).slice(0, 5);
-        const q2 = this.shuffleArray(allQ.filter((q) => q.level === '중급')).slice(0, 5);
-        const q3 = this.shuffleArray(allQ.filter((q) => q.level === '상급')).slice(0, 5);
-        const q4 = this.shuffleArray(allQ.filter((q) => q.level === '마스터')).slice(0, 5);
-        this.activeQuestions = [...q1, ...q2, ...q3, ...q4];
+        // 20Q Diagnostic: Stratified 5 Lv1 + 5 Lv2 + 5 Lv3 + 5 Lv4 (unseen first)
+        ['초급', '중급', '상급', '마스터'].forEach((lvl) => {
+          const pool = allQ.filter((q) => q.level === lvl);
+          selected.push(...this.pickWithAntiRepeat(pool, 5, seenSet, excludeSet));
+        });
       } else if (mode === 'speed') {
-        // 10 Random questions across all levels
-        this.activeQuestions = this.shuffleArray([...allQ]).slice(0, 10);
+        // 10Q Speed: Stratified 3 Lv1 + 3 Lv2 + 2 Lv3 + 2 Lv4, shuffled order
+        const speedPlan = [
+          ['초급', 3],
+          ['중급', 3],
+          ['상급', 2],
+          ['마스터', 2]
+        ];
+        speedPlan.forEach(([lvl, cnt]) => {
+          const pool = allQ.filter((q) => q.level === lvl);
+          selected.push(...this.pickWithAntiRepeat(pool, cnt, seenSet, excludeSet));
+        });
+        selected = this.shuffleArray(selected);
       } else {
-        // Practice mode: 15 questions
-        this.activeQuestions = this.shuffleArray([...allQ]).slice(0, 15);
+        // 15Q Practice: 4-domain balanced (강령3 + 윤리3 + 당헌5 + 당규4) + weakness boost
+        const wrongIds = new Set(this.readJson(this.storageKeys.wrong, []));
+        const wrongBoost = this.shuffleArray(allQ.filter((q) => wrongIds.has(q.id))).slice(0, 4);
+        wrongBoost.forEach((q) => {
+          selected.push(q);
+          excludeSet.add(q.id);
+        });
+
+        const domainQuotas = { '강령': 3, '윤리규범': 3, '당헌': 5, '당규': 4 };
+        selected.forEach((q) => {
+          const d = this.getDomain(q);
+          if (domainQuotas[d] > 0) domainQuotas[d]--;
+        });
+
+        Object.entries(domainQuotas).forEach(([domain, need]) => {
+          if (need <= 0) return;
+          const pool = allQ.filter((q) => this.getDomain(q) === domain);
+          selected.push(...this.pickWithAntiRepeat(pool, need, seenSet, excludeSet));
+        });
+
+        if (selected.length < 15) {
+          selected.push(...this.pickWithAntiRepeat(allQ, 15 - selected.length, seenSet, excludeSet));
+        }
+        selected = this.shuffleArray(selected).slice(0, 15);
       }
 
+      this.activeQuestions = selected.map((q) => this.prepareQuestion(q));
+      this.showView('arena');
+      this.renderCurrentQuestion();
+    }
+
+    startRetryWrongQuiz() {
+      if (!this.lastWrongQuestions || this.lastWrongQuestions.length === 0) {
+        this.showView('lobby');
+        return;
+      }
+      this.currentMode = 'retry_wrong';
+      this.currentIndex = 0;
+      this.score = 0;
+      this.combo = 0;
+      this.maxCombo = 0;
+      this.userAnswers = [];
+      this.currentLevelTier = 1;
+      this.quizInProgress = true;
+      this.activeQuestions = this.shuffleArray(this.lastWrongQuestions).map((q) => this.prepareQuestion(q));
       this.showView('arena');
       this.renderCurrentQuestion();
     }
@@ -668,7 +844,9 @@
         questionId: q.id,
         question: q.question,
         level: q.level,
+        domain: this.getDomain(q),
         category: q.category,
+        sourceRef: q.sourceRef || q.category,
         selectedIndex: selectedIdx,
         correctIndex: q.answerIndex,
         isCorrect: isCorrect,
@@ -766,8 +944,93 @@
         accuracy: `${correctCount}/${totalCount} (${accuracyPct}%)`
       };
 
-      // Review notes
+      // Persist seenIds, wrongIds & cumulative domain stats
+      const seenSet = new Set(this.readJson(this.storageKeys.seen, []));
+      const wrongSet = new Set(this.readJson(this.storageKeys.wrong, []));
+      const cumStats = this.readJson(this.storageKeys.stats, {});
+
+      this.userAnswers.forEach((ans) => {
+        seenSet.add(ans.questionId);
+        const d = ans.domain || '당헌';
+        if (!cumStats[d]) cumStats[d] = { correct: 0, total: 0 };
+        cumStats[d].total += 1;
+        if (ans.isCorrect) {
+          cumStats[d].correct += 1;
+          wrongSet.delete(ans.questionId);
+        } else {
+          wrongSet.add(ans.questionId);
+        }
+      });
+
+      this.writeJson(this.storageKeys.seen, Array.from(seenSet));
+      this.writeJson(this.storageKeys.wrong, Array.from(wrongSet));
+      this.writeJson(this.storageKeys.stats, cumStats);
+      this.updateLobbyProgressUI();
+
+      // Render 4-domain accuracy bars for this session
+      const domainGrid = document.getElementById('domainBarsGrid');
+      const domainSub = document.getElementById('domainAccuracySub');
+      if (domainGrid) {
+        const domains = ['강령', '윤리규범', '당헌', '당규'];
+        const sessionStats = {};
+        domains.forEach((d) => (sessionStats[d] = { correct: 0, total: 0 }));
+        this.userAnswers.forEach((a) => {
+          const d = a.domain || '당헌';
+          if (!sessionStats[d]) sessionStats[d] = { correct: 0, total: 0 };
+          sessionStats[d].total++;
+          if (a.isCorrect) sessionStats[d].correct++;
+        });
+        if (domainSub) {
+          domainSub.textContent = `이번 회차 ${totalCount}문항 기준`;
+        }
+        domainGrid.innerHTML = domains
+          .map((d) => {
+            const s = sessionStats[d];
+            if (s.total === 0) {
+              return `
+                <div class="domain-bar-item">
+                  <div class="domain-bar-head">
+                    <span>${d}</span>
+                    <span class="domain-bar-score" style="color: #94A3B8;">미출제</span>
+                  </div>
+                  <div class="domain-bar-track">
+                    <div class="domain-bar-fill empty" style="width: 0%;"></div>
+                  </div>
+                </div>
+              `;
+            }
+            const pct = Math.round((s.correct / s.total) * 100);
+            const cls = pct >= 80 ? 'high' : pct >= 60 ? 'mid' : 'low';
+            const color = pct >= 80 ? '#059669' : pct >= 60 ? '#004EA2' : '#DC2626';
+            return `
+              <div class="domain-bar-item">
+                <div class="domain-bar-head">
+                  <span>${d}</span>
+                  <span class="domain-bar-score" style="color: ${color};">${s.correct}/${s.total} (${pct}%)</span>
+                </div>
+                <div class="domain-bar-track">
+                  <div class="domain-bar-fill ${cls}" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // Prepare Retry Wrong Only button & snapshot
       const wrongItems = this.userAnswers.filter((a) => !a.isCorrect);
+      const wrongIdSet = new Set(wrongItems.map((w) => w.questionId));
+      this.lastWrongQuestions = this.activeQuestions.filter((q) => wrongIdSet.has(q.id));
+
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      if (retryWrongBtn) {
+        if (wrongItems.length > 0) {
+          retryWrongBtn.style.display = 'inline-flex';
+          retryWrongBtn.textContent = `🎯 이번 오답 ${wrongItems.length}문항만 다시 풀기`;
+        } else {
+          retryWrongBtn.style.display = 'none';
+        }
+      }
       if (wrongItems.length === 0) {
         this.reviewNotesList.innerHTML = `
           <div style="text-align: center; padding: 24px; color: #059669; font-weight: 800;">

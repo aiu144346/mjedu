@@ -19,7 +19,7 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
 
   <!-- Quiz Standalone CSS (Decoupled from style.css) -->
-  <link rel="stylesheet" href="css/policy-quiz.css?v=20261228_mobile_p4" />
+  <link rel="stylesheet" href="css/policy-quiz.css?v=20261228_q160_rand" />
 
   <style>
     /* 캔버스 파티클 레이어 */
@@ -176,7 +176,7 @@
             <div class="lobby-meta-box">
               <span><strong>기획·제작</strong> 정우진</span>
               <span>•</span>
-              <span><strong>문항 풀</strong> 총 48문항 정밀 데이터셋</span>
+              <span><strong>문항 풀</strong> <span id="lobbyTotalPoolText">총 160문항 정밀 데이터셋</span></span>
             </div>
           </div>
           
@@ -226,7 +226,7 @@
           <div class="mode-card-icon">⚡</div>
           <h3 class="mode-card-title">스피드 10문항 챌린지</h3>
           <p class="mode-card-desc">
-            전체 난이도에서 무작위로 추출된 10문항을 신속하게 풀고 점수와 콤보 보너스를 획득하는 캐주얼 퀴즈입니다.
+            초3·중3·상2·마2 층화 랜덤 추출(미출제 우선)로 쏠림 없이 즐기는 빠른 2분 캐주얼 퀴즈입니다.
           </p>
           <button type="button" class="mode-start-btn">10문항 스피드 시작 ➔</button>
         </div>
@@ -237,11 +237,31 @@
           <div class="mode-card-icon">📚</div>
           <h3 class="mode-card-title">핵심 15문항 챌린지</h3>
           <p class="mode-card-desc">
-            강령, 윤리규범, 당헌, 당규의 핵심 15문항을 풀며 취약한 분야를 점검하고 실력을 키우는 트레이닝 모드입니다.
+            강령3·윤리3·당헌5·당규4 균형 배분 및 최근 오답·취약 영역을 우선 출제하는 맞춤 트레이닝입니다.
           </p>
           <button type="button" class="mode-start-btn">15문항 학습 시작 ➔</button>
         </div>
 
+      </div>
+
+      <!-- 실시간 학습 진행률 & 취약 영역 위젯 -->
+      <div class="learning-progress-card" id="learningProgressCard">
+        <div class="lp-top-row">
+          <div class="lp-title">
+            <span>📈 나의 랜덤 출제 학습 현황</span>
+            <span class="lp-count-text" id="lpCountText">160문항 중 0문항 학습 (0%)</span>
+          </div>
+          <button type="button" class="lp-reset-btn" id="btnResetProgress" title="출제 중복 방지 기록 초기화">
+            기록 초기화
+          </button>
+        </div>
+        <div class="lp-bar-track">
+          <div class="lp-bar-fill" id="lpBarFill" style="width: 0%;"></div>
+        </div>
+        <div class="lp-meta-row">
+          <span class="lp-hint">✅ 미출제 문항 우선 출제 &amp; 보기(A~D) 자동 셔플 적용 중</span>
+          <span class="lp-weak-chip" id="lpWeakChip" style="display: none;">취약 영역: -</span>
+        </div>
       </div>
 
       <!-- 4단계 레벨 미리보기 바 -->
@@ -440,9 +460,23 @@
           <button type="button" class="cert-action-btn btn-secondary" id="copyShareBtn">
             🔗 퀴즈 링크 복사
           </button>
-          <button type="button" class="cert-action-btn btn-secondary" id="retryBtn">
-            🔄 다시 도전하기
+          <button type="button" class="cert-action-btn btn-warning-retry" id="retryWrongBtn" style="display: none;">
+            🎯 이번 오답만 다시 풀기
           </button>
+          <button type="button" class="cert-action-btn btn-secondary" id="retryBtn">
+            🔄 새 랜덤 도전하기
+          </button>
+        </div>
+      </div>
+
+      <!-- 영역별 정답률 분석 카드 -->
+      <div class="domain-accuracy-card" id="domainAccuracyCard">
+        <h3 class="domain-accuracy-title">
+          <span>📊 4대 영역별 정답률 분석</span>
+          <span class="domain-accuracy-sub" id="domainAccuracySub">이번 회차 영역별 성취도</span>
+        </h3>
+        <div class="domain-bars-grid" id="domainBarsGrid">
+          <!-- JS 동적 렌더링 -->
         </div>
       </div>
 
@@ -482,8 +516,8 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/policy-quiz-data.js?v=20261121_master"></script>
-  <script src="js/policy-quiz.js?v=20261228_mobile_p4"></script>
+  <script src="js/policy-quiz-data.js?v=20261228_q160"></script>
+  <script src="js/policy-quiz.js?v=20261228_q160_rand"></script>
   <!-- 모바일 하단 플로팅 퀵 탭바 (Mobile Floating App Switcher) -->
   <nav class="mobile-app-switcher" id="mobileAppSwitcher" aria-label="모바일 하단 네비게이션">
     <a href="index.html" class="switcher-tab">

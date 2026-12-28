@@ -2116,3 +2116,218 @@ details.review-q-item[open] summary.review-q-summary::after {
     font-size: 0.75rem;
   }
 }
+
+
+/* ==========================================================================
+   160문항 풀 확장: 학습 진행률 위젯, 영역별 정답률 막대, 오답 재도전 버튼
+   ========================================================================== */
+.learning-progress-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.lp-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.lp-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--navy-deep);
+}
+
+.lp-count-text {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--party-blue);
+  background: var(--ice-blue);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.lp-reset-btn {
+  background: transparent;
+  border: 1px solid var(--gray-200);
+  color: var(--gray-600);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lp-reset-btn:hover {
+  border-color: var(--danger-red);
+  color: var(--danger-red);
+  background: var(--danger-bg);
+}
+
+.lp-bar-track {
+  width: 100%;
+  height: 10px;
+  background: var(--gray-100);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.lp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00A3E0 0%, #004EA2 100%);
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lp-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  color: var(--gray-600);
+}
+
+.lp-weak-chip {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+}
+
+/* 영역별 정답률 분석 카드 */
+.domain-accuracy-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.domain-accuracy-title {
+  margin: 0 0 16px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: var(--navy-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.domain-accuracy-sub {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+
+.domain-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.domain-bar-item {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.domain-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--navy-deep);
+}
+
+.domain-bar-score {
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.domain-bar-track {
+  width: 100%;
+  height: 10px;
+  background: var(--gray-200);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.domain-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.domain-bar-fill.high {
+  background: linear-gradient(90deg, #10B981, #059669);
+}
+
+.domain-bar-fill.mid {
+  background: linear-gradient(90deg, #00A3E0, #004EA2);
+}
+
+.domain-bar-fill.low {
+  background: linear-gradient(90deg, #F59E0B, #EF4444);
+}
+
+.domain-bar-fill.empty {
+  background: var(--gray-300, #CBD5E1);
+}
+
+.cert-action-btn.btn-warning-retry {
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+}
+
+.cert-action-btn.btn-warning-retry:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.36);
+}
+
+@media (max-width: 768px) {
+  .learning-progress-card {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
+  .domain-accuracy-card {
+    padding: 18px 16px;
+  }
+
+  .domain-bars-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media print {
+  .domain-accuracy-card,
+  .learning-progress-card {
+    display: none !important;
+  }
+}
