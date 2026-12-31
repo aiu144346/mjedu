@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/newyear-2027.css" />
 </head>
 <body>
 
@@ -246,7 +247,36 @@
   <!-- =====================================================================
        HERO SECTION (메인 비전 배너 & 출범 포토 슬라이더)
        ===================================================================== -->
+  <!-- 2027 정미년(丁未年) 새해 인사 스페셜 한복 GIF 배너 -->
   <main id="top">
+    <section class="ny2027-banner-wrap" aria-label="2027 새해 인사">
+      <div class="container">
+        <div class="ny2027-card">
+          <div class="ny2027-gif-box" id="openNewYearModalCard" title="클릭하여 새해 인사 크게 보기">
+            <picture>
+              <source srcset="assets/images/newyear_2027_hanbok_greeting.webp" type="image/webp" />
+              <img src="assets/images/newyear_2027_hanbok_greeting.gif" alt="2027 정미년 새해 복 많이 받으세요 - 더불어민주당 울산광역시당 교육연수위원장 정우진 한복 인사" />
+            </picture>
+            <span class="ny2027-gif-pill">✨ GIF 인사</span>
+          </div>
+          <div class="ny2027-copy">
+            <div class="ny2027-kicker">🌅 2027 정미년(丁未年) 새해 인사 · 울산광역시당 교육연수위원회</div>
+            <h2 class="ny2027-title">당원 동지 여러분, 새해 복 많이 받으세요!</h2>
+            <p class="ny2027-desc">
+              깨어있는 당원, 실력 있는 민주당, 승리하는 울산시당!<br />
+              2027년 새해에도 당원 동지 여러분의 가정에 건강과 행복이 가득하시길 기원합니다.
+              — <strong>더불어민주당 울산광역시당 교육연수위원장 정우진 올림</strong>
+            </p>
+            <div class="ny2027-actions">
+              <a href="/survey-2027-slides" class="ny-btn gold">🎙️ 2027 설문 음성 슬라이드 보기 ▶</a>
+              <a href="/survey-2027" class="ny-btn sky">📄 2027 설문 정식 보고서</a>
+              <a href="assets/images/newyear_2027_hanbok_greeting.gif" download="2027_정우진위원장_새해복많이받으세요.gif" class="ny-btn ghost">📥 카톡 공유용 GIF 저장</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -1737,6 +1767,52 @@
           </div>
         </div>
       `;
+    })();
+  </script>
+
+  <!-- 2027 정미년 새해맞이 웰컴 팝업 모달 -->
+  <div id="newyear2027Modal" class="ny-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nyModalTitle">
+    <div class="ny-modal">
+      <div class="ny-modal-head">
+        <strong id="nyModalTitle">🌅 2027 정미년(丁未年) · 새해 복 많이 받으세요!</strong>
+        <button type="button" id="nyModalCloseX" class="ny-modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="ny-modal-body">
+        <picture>
+          <source srcset="assets/images/newyear_2027_hanbok_greeting.webp" type="image/webp" />
+          <img src="assets/images/newyear_2027_hanbok_greeting.gif" alt="정우진 위원장 2027 새해 한복 인사" class="ny-modal-gif" />
+        </picture>
+        <p class="ny-modal-msg">
+          존경하고 사랑하는 더불어민주당 울산광역시당 당원 동지 여러분!<br />
+          2027년 새해 복 많이 받으시고 가정에 건강과 평안이 가득하시길 기원합니다.<br />
+          <strong style="color:#FEF08A;">— 더불어민주당 울산광역시당 교육연수위원장 정우진 올림</strong>
+        </p>
+        <div class="ny2027-actions" style="justify-content:center;">
+          <a href="/survey-2027-slides" class="ny-btn gold">🎙️ 2027 설문 음성 슬라이드 ▶</a>
+          <a href="assets/images/newyear_2027_hanbok_greeting.gif" download="2027_정우진위원장_새해복많이받으세요.gif" class="ny-btn ghost">📥 GIF 저장(카톡 공유)</a>
+        </div>
+      </div>
+      <div class="ny-modal-foot">
+        <button type="button" id="nyHideTodayBtn" class="ny-foot-btn">☑ 오늘 하루 보지 않기</button>
+        <button type="button" id="nyCloseBtn" class="ny-foot-btn primary">닫기</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('newyear2027Modal');
+      if (!modal) return;
+      const KEY = 'mjedu_ny2027_hide_date';
+      const today = new Date().toISOString().slice(0, 10);
+      function openNyModal() { modal.classList.add('open'); }
+      function closeNyModal() { modal.classList.remove('open'); }
+      if (localStorage.getItem(KEY) !== today) { setTimeout(openNyModal, 450); }
+      document.getElementById('openNewYearModalCard')?.addEventListener('click', openNyModal);
+      document.getElementById('nyModalCloseX')?.addEventListener('click', closeNyModal);
+      document.getElementById('nyCloseBtn')?.addEventListener('click', closeNyModal);
+      document.getElementById('nyHideTodayBtn')?.addEventListener('click', () => { localStorage.setItem(KEY, today); closeNyModal(); });
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeNyModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNyModal(); });
     })();
   </script>
 </body>
