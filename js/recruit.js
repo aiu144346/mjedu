@@ -62,46 +62,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (selectedRole === "부위원장") {
       dynamicNotice.innerHTML = `
-        💡 <strong>[부위원장 지원 안내]</strong> 위원장과 함께 교육 기획·운영을 총괄하며, <strong>일반당원 또는 권리당원(울산 거주·연고)</strong>이어야 합니다. 정당법 및 당규에 따라 <strong>월 3만 원의 직책당비</strong> 납부 의무가 부여됩니다.
+        💡 <strong>[부위원장 지원 안내]</strong> 위원장과 함께 교육 기획·운영을 총괄하며, <strong>일반당원 또는 권리당원(울산 거주·연고)</strong>이어야 합니다. <strong>별도의 직책당비는 없습니다</strong>.
       `;
       duesConsentText.innerHTML = `
-        [부위원장] 정당법 및 당규에 따른 직책당비(<strong>월 3만 원</strong>) 안내를 확인하였으며, 선임 시 납부에 동의합니다. <span style="color:#DC2626;">(필수)</span>
+        [부위원장] 직책당비(<strong>없음</strong>) 안내를 확인하였으며, 위원회 활동에 성실히 참여할 것에 동의합니다. <span style="color:#DC2626;">(필수)</span>
       `;
-      if (duesConsentBox) duesConsentBox.classList.add("dues-consent-card");
+      if (duesConsentBox) duesConsentBox.classList.remove("dues-consent-card");
       if (labelCareer) labelCareer.innerHTML = `주요 사회 경력 · 당직 이력 및 운영 역량 <span class="req">*</span>`;
       if (partyStatusSelect && partyStatusSelect.value.includes("비당원")) {
         partyStatusSelect.value = "권리당원 (당비 납부 당원)";
       }
     } else if (selectedRole === "분과위원장") {
       dynamicNotice.innerHTML = `
-        💡 <strong>[각 분과별 위원장 지원 안내]</strong> 6대 전문 분과별 교육 기획 및 운영을 주도하며, <strong>일반당원 또는 권리당원(울산 거주·연고)</strong>이어야 합니다. 정당법 및 당규에 따라 <strong>월 1만 원의 직책당비</strong> 납부 의무가 부여됩니다.
+        💡 <strong>[각 분과별 위원장 지원 안내]</strong> 6대 전문 분과별 교육 기획 및 운영을 주도하며, <strong>일반당원 또는 권리당원(울산 거주·연고)</strong>이어야 합니다. <strong>별도의 직책당비는 없습니다</strong>.
       `;
       duesConsentText.innerHTML = `
-        [분과위원장] 정당법 및 당규에 따른 직책당비(<strong>월 1만 원</strong>) 안내를 확인하였으며, 선임 시 납부에 동의합니다. <span style="color:#DC2626;">(필수)</span>
+        [분과위원장] 직책당비(<strong>없음</strong>) 안내를 확인하였으며, 위원회 활동에 성실히 참여할 것에 동의합니다. <span style="color:#DC2626;">(필수)</span>
       `;
-      if (duesConsentBox) duesConsentBox.classList.add("dues-consent-card");
+      if (duesConsentBox) duesConsentBox.classList.remove("dues-consent-card");
       if (labelCareer) labelCareer.innerHTML = `희망 분과 관련 주요 경력 및 당원 활동 이력 <span class="req">*</span>`;
       if (partyStatusSelect && partyStatusSelect.value.includes("비당원")) {
         partyStatusSelect.value = "권리당원 (당비 납부 당원)";
       }
     } else if (selectedRole === "더민주 AI 크리에이터") {
       dynamicNotice.innerHTML = `
-        💡 <strong>[더민주 AI 크리에이터 (분과위원장 혹은 교육연수위원회 위원) 지원 안내]</strong> <strong>일반당원 또는 권리당원(울산 거주·연고)</strong>을 대상으로 하며, 울산시당 AI 강좌 보조강사 및 전문 강사 양성과정에 우선 선발되어 활동합니다. 정당법 및 당규에 따라 <strong>월 1만 원의 직책당비</strong> 납부 의무가 부여됩니다.
+        💡 <strong>[더민주 AI 크리에이터 (분과위원장 혹은 교육연수위원회 위원) 지원 안내]</strong> <strong>일반당원 또는 권리당원(울산 거주·연고)</strong>을 대상으로 하며, 울산시당 AI 강좌 보조강사 및 전문 강사 양성과정에 우선 선발되어 활동합니다. <strong>별도의 직책당비는 없습니다</strong>.
       `;
       duesConsentText.innerHTML = `
-        [더민주 AI 크리에이터] 정당법 및 당규에 따른 직책당비(<strong>월 1만 원</strong>) 안내를 확인하였으며, 선임 시 납부 및 활동에 동의합니다. <span style="color:#DC2626;">(필수)</span>
+        [더민주 AI 크리에이터] 직책당비(<strong>없음</strong>) 안내를 확인하였으며, 위원회 활동에 성실히 참여할 것에 동의합니다. <span style="color:#DC2626;">(필수)</span>
       `;
-      if (duesConsentBox) duesConsentBox.classList.add("dues-consent-card");
+      if (duesConsentBox) duesConsentBox.classList.remove("dues-consent-card");
       if (labelCareer) labelCareer.innerHTML = `AI 활용 경험 및 관심 분야, 주요 사회 경력 <span class="req">*</span>`;
       if (partyStatusSelect && partyStatusSelect.value.includes("비당원")) {
         partyStatusSelect.value = "권리당원 (당비 납부 당원)";
       }
     } else if (selectedRole === "자문교수단") {
       dynamicNotice.innerHTML = `
-        💡 <strong>[자문교수단 지원 안내]</strong> 교육연수위원회 강좌 기획 자문 및 특별 강의를 담당합니다. 학계·산업계·AI·문화예술 등 <strong>외부 전문가(비당원 포함)</strong> 누구나 참여하실 수 있습니다.
+        💡 <strong>[자문교수단 지원 안내]</strong> 교육연수위원회 강좌 기획 자문 및 특별 강의를 담당합니다. 학계·산업계·AI·문화예술 등 <strong>외부 전문가(비당원 포함)</strong> 누구나 참여하실 수 있습니다. (별도 직책당비 없음)
       `;
       duesConsentText.innerHTML = `
-        [자문교수단] 교육연수위원회 강좌 기획·자문 및 특별 강의 활동에 동의합니다. <span style="color:#DC2626;">(필수)</span>
+        [자문교수단] 직책당비(<strong>없음</strong>) 안내를 확인하였으며, 강좌 기획·자문 및 특별 강의 활동에 동의합니다. <span style="color:#DC2626;">(필수)</span>
       `;
       if (duesConsentBox) duesConsentBox.classList.remove("dues-consent-card");
       if (labelCareer) labelCareer.innerHTML = `전문 분야 · 소속/직함 및 강의 가능 주제 <span class="req">*</span>`;
@@ -216,10 +216,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!chkDues) return showFormError("⚠️ 직책당비 사전 안내 사항 확인 및 동의에 체크해 주세요.");
       if (!chkPrivacy) return showFormError("⚠️ 개인정보 수집 및 이용 동의에 체크해 주세요.");
 
-      let duesLabel = "자문교수단(강좌기획·강의)";
-      if (position === "부위원장") duesLabel = "월 3만원 납부동의";
-      else if (position === "분과위원장") duesLabel = "월 1만원 납부동의";
-      else if (position === "더민주 AI 크리에이터") duesLabel = "월 1만원 납부동의";
+      let duesLabel = "직책당비 없음(확인완료)";
+      if (position === "자문교수단") duesLabel = "직책당비 없음(자문교수단)";
 
       const now = new Date();
       const yyyy = now.getFullYear();
