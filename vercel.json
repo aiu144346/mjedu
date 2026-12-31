@@ -15,6 +15,8 @@
     { "source": "/quiz-lecture", "destination": "/policy-quiz-lecture.html" },
     { "source": "/policy-quiz-lecture", "destination": "/policy-quiz-lecture.html" },
     { "source": "/archive", "destination": "/archive.html" },
-    { "source": "/junggu-261121", "destination": "/archive" }
+    { "source": "/junggu-261121", "destination": "/archive" },
+    { "source": "/survey-2027", "destination": "/survey-2027.html" },
+    { "source": "/2027-survey", "destination": "/survey-2027.html" }
   ]
 }

@@ -1,0 +1,7 @@
+.vercel
+node_modules/
+# Block raw survey files containing personal information (PII) from Git/GitHub
+Research/*.xlsx
+Research/*.csv
+Research/*.csv.zip
+Research/report/scripts/
