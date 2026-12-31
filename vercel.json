@@ -17,6 +17,8 @@
     { "source": "/archive", "destination": "/archive.html" },
     { "source": "/junggu-261121", "destination": "/archive" },
     { "source": "/survey-2027", "destination": "/survey-2027.html" },
-    { "source": "/2027-survey", "destination": "/survey-2027.html" }
+    { "source": "/2027-survey", "destination": "/survey-2027.html" },
+    { "source": "/survey-2027-slides", "destination": "/survey-2027-slides.html" },
+    { "source": "/survey-slides", "destination": "/survey-2027-slides.html" }
   ]
 }

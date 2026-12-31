@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎙️ 음성 해설 인터랙티브 슬라이드 | 2027 울산시당 당원 교육 선호도 조사</title>
+  <meta name="description" content="여성 아나운서 음성 해설과 극대화 모션 그래픽으로 쉽고 재미있게 보는 2027년 더불어민주당 울산광역시당 당원 교육 선호도 조사(N=214) 인터랙티브 슬라이드" />
+  <link rel="canonical" href="https://mjedu.vercel.app/survey-2027-slides" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mjedu.vercel.app/survey-2027-slides" />
+  <meta property="og:title" content="🎙️ 여성 음성 해설 슬라이드 | 2027 울산시당 당원 교육 선호도 조사" />
+  <meta property="og:description" content="214명의 울산 당원 목소리! 자동 재생 여성 아나운서 해설 + 클릭형 지역위 맵 + 3D 페르소나 카드로 한눈에 보는 2027 교육 마스터플랜" />
+  <meta property="og:image" content="https://mjedu.vercel.app/assets/images/survey-2027/fig01_canva_vision_banner.png" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/survey-2027-slides.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- 상단 발표 컨트롤 바 -->
+  <header class="topbar">
+    <a href="/survey-2027" class="tb-brand">
+      <img src="assets/images/더불어민주당_로고.png" alt="더불어민주당" />
+      <span class="tb-title-txt">2027 울산시당 당원교육 브리핑</span>
+      <span class="tb-badge">VOICE MOTION</span>
+    </a>
+
+    <nav class="act-nav" aria-label="슬라이드 막 이동">
+      <button class="act-pill active" data-act="act1" data-start="0">1막. 오프닝</button>
+      <button class="act-pill" data-act="act2" data-start="3">2막. 무엇을 배울까</button>
+      <button class="act-pill" data-act="act3" data-start="6">3막. 언제·어디서</button>
+      <button class="act-pill" data-act="act4" data-start="9">4막. 당원의 목소리</button>
+      <button class="act-pill" data-act="act5" data-start="13">5막. 2027 비전</button>
+    </nav>
+
+    <div class="tb-tools">
+      <a href="/survey-2027" class="tbtn">📄 정식 보고서</a>
+      <a href="assets/docs/2027_ulsan_party_edu_survey_slides.pptx" download class="tbtn accent">📥 PPTX 다운로드</a>
+      <button id="btnOverview" class="tbtn" title="전체 16장 목차 (G)">🗺️ 목차</button>
+      <button id="btnConfetti" class="tbtn" title="축하 컨페티">🎉</button>
+      <button id="btnFullscreen" class="tbtn" title="전체화면 (F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- 메인 3D 모션 슬라이드 스테이지 (총 16장) -->
+  <main class="stage" id="deckStage">
+
+    <!-- SLIDE 01: 표지 (DARK) -->
+    <section class="slide slide-dark active" data-act="act1" data-act-name="1막 · 오프닝" data-title="표지: 깨어있는 당원의 목소리! 2027 울산시당 교육 혁신 리포트">
+      <div class="aurora-wrap"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+      <div class="slide-inner cover-grid">
+        <div>
+          <div class="kicker reveal d1">🏛️ 전국 광역시·도당 최초 실증 데이터(N=214) 브리핑</div>
+          <h1 class="cover-h1 reveal d2">깨어있는 당원의 목소리!<br /><span class="kinetic-grad">2027 울산시당</span><br />교육 혁신 리포트</h1>
+          <p class="cover-p reveal d3">
+            214분의 울산 당원 동지가 직접 그려낸 2027년 당원 교육의 미래!<br />
+            여성 아나운서 음성 해설과 인터랙티브 모션으로 7분 만에 쉽고 재미있게 만나보세요.
+          </p>
+          <div class="meta-chips reveal d4">
+            <div class="mchip"><img src="assets/images/JWJ_Profile_Image.png" alt="정우진 위원장" /><span>울산시당 교육연수위원회 · 위원장 정우진</span></div>
+            <div class="mchip">📅 2027년 1월 공식 발행</div>
+          </div>
+          <button id="btnStartTourCover" class="start-tour-btn reveal d5">🎙️ 여성 음성 해설 자동 투어 시작하기 ▶</button>
+        </div>
+        <div class="tilt-card reveal d3" data-tilt>
+          <img src="assets/images/survey-2027/fig01_canva_vision_banner.png" alt="2027 비전 배너" onclick="openZoom(this.src)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: 4대 매직 넘버 (LIGHT) -->
+    <section class="slide slide-light" data-act="act1" data-act-name="1막 · 오프닝" data-title="한눈에 보는 4대 매직 넘버: 214명 · 63.1% · 74.3% · 80.4%">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 02 · EXECUTIVE KPI</div>
+        <h2 class="s-title reveal d2">한눈에 보는 4대 매직 넘버</h2>
+        <p class="s-sub reveal d3">울산시당 당원 214명의 응답이 증명한 2027년 교육 혁신의 4가지 핵심 숫자</p>
+        <div class="kpi4-grid reveal d4">
+          <div class="kpi-ring-card">
+            <svg class="ring-svg" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42" data-ring-pct="84.1" style="stroke:#004EA2;"/></svg>
+            <div class="kpi-lbl">① 유효 표본 & 서술 참여</div>
+            <div class="kpi-big" data-count="214" data-suffix="명">0명</div>
+            <div class="kpi-sub">자유 의견 <b>180건(84.1%)</b> 작성<br>개인정보 100% 비식별 처리</div>
+          </div>
+          <div class="kpi-ring-card" style="border-top-color:#00A0E9;">
+            <svg class="ring-svg" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42" data-ring-pct="63.1" style="stroke:#00A0E9;"/></svg>
+            <div class="kpi-lbl">② 관심 분야 단독 1위</div>
+            <div class="kpi-big" data-count="63.1" data-dec="1" data-suffix="%">0%</div>
+            <div class="kpi-sub"><b>AI 분야 특강 (135명)</b><br>전통 정치특강(48.1%) 제치고 1위</div>
+          </div>
+          <div class="kpi-ring-card" style="border-top-color:#00897B;">
+            <svg class="ring-svg" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42" data-ring-pct="74.3" style="stroke:#00897B;"/></svg>
+            <div class="kpi-lbl">③ 단계별 실습형 AI 선호</div>
+            <div class="kpi-big" data-count="74.3" data-dec="1" data-suffix="%">0%</div>
+            <div class="kpi-sub">1회성 이론(18.7%)의 <b>4배</b><br>전 세대·숙련도 보편 지지</div>
+          </div>
+          <div class="kpi-ring-card" style="border-top-color:#002C5F;">
+            <svg class="ring-svg" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42" data-ring-pct="80.4" style="stroke:#002C5F;"/></svg>
+            <div class="kpi-lbl">④ 하이브리드·온라인 수용</div>
+            <div class="kpi-big" data-count="80.4" data-dec="1" data-suffix="%">0%</div>
+            <div class="kpi-sub">병행(49.1%)+온라인(31.3%)<br>순수 오프라인 단독은 19.6%뿐</div>
+          </div>
+        </div>
+        <div class="p-card teal reveal d5"><h4>💡 핵심 요약: "공급자 중심에서 당원 데이터 중심으로"</h4><p>전국 17개 시·도당 최초로 실증 통계와 180건의 당원 목소리를 모두 반영하여, 2027년 울산시당 교육연수원의 모든 강좌·시간·강사 선정 기준을 새롭게 설계했습니다.</p></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: 48시간의 기적 (LIGHT) -->
+    <section class="slide slide-light" data-act="act1" data-act-name="1막 · 오프닝" data-title="48시간의 기적: 발송 70분 만에 57.5%, 이틀 만에 93.9% 응답!">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 03 · 48H GOLDEN TIME</div>
+        <h2 class="s-title reveal d2">48시간의 기적: 발송 70분 만에 57.5%, 이틀 만에 93.9%!</h2>
+        <p class="s-sub reveal d3">울산 당원 동지들의 폭발적 반응 속도가 증명한 '48시간 홍보 골든타임 법칙'</p>
+        <div class="two-col reveal d4">
+          <div class="chart-frame"><img src="assets/images/survey-2027/fig04_stat_demographics_timeline.png" alt="인구구조 및 48시간 골든타임" onclick="openZoom(this.src)" /></div>
+          <div class="point-stack">
+            <div class="p-card"><h4>⚡ 발송 직후 70분 폭발 (123명 · 57.5%)</h4><p>11월 30일 14:52 발송 직후 단 68분 만에 과반 응답 완료! 이틀(48시간) 만에 <b>93.9%(201명)</b>가 집중 참여했습니다.</p></div>
+            <div class="p-card teal"><h4>📣 2027 홍보 3단계 웨이브 적용</h4><p><b>개강 D-7 1차 공지 ➔ D-2 오후 2시 집중 리마인드 ➔ 당일 원클릭 링크 발송</b>으로 참여율을 극대화합니다.</p></div>
+            <div class="p-card amber"><h4>🌱 2030 청년 참여 확대 과제 (현재 7.9%)</h4><p>50·60대 핵심 당원이 64.0%를 이끌었습니다. 2027년에는 청년위 합동 야간 온라인·숏폼 트랙으로 청년 참여를 2배(15%+)로 끌어올립니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: 관심 분야 1위의 반전 (LIGHT) -->
+    <section class="slide slide-light" data-act="act2" data-act-name="2막 · 무엇을 배울까" data-title="예상을 깬 1위의 반전: AI 특강(63.1%)과 정통 당무의 황금 융합">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 04 · TOP INTEREST TOPICS</div>
+        <h2 class="s-title reveal d2">예상을 깬 1위의 반전: 'AI 특강(63.1%)'과 정통 당무의 융합</h2>
+        <p class="s-sub reveal d3">1인 평균 2.32개 분야 선택 — 기술·정치·당헌당규·인문을 함께 배우는 패키지 수요</p>
+        <div class="two-col reveal d4">
+          <div class="race-list">
+            <div class="race-item"><div class="race-top"><span>🥇 1위. AI 분야 특강</span><span>63.1% (135명)</span></div><div class="race-track"><div class="race-fill" data-bar-pct="100"></div></div></div>
+            <div class="race-item"><div class="race-top"><span>🥈 2위. 정치인 특강</span><span>48.1% (103명)</span></div><div class="race-track"><div class="race-fill" data-bar-pct="76.3" style="background:linear-gradient(90deg,#0284C7,#38BDF8);"></div></div></div>
+            <div class="race-item"><div class="race-top"><span>🥉 3위. 더불어민주당 당헌·당규 특강</span><span>47.2% (101명)</span></div><div class="race-track"><div class="race-fill" data-bar-pct="74.8" style="background:linear-gradient(90deg,#00897B,#34D399);"></div></div></div>
+            <div class="race-item"><div class="race-top"><span>4위. 문화 / 교양 강좌</span><span>43.9% (94명)</span></div><div class="race-track"><div class="race-fill" data-bar-pct="69.6" style="background:linear-gradient(90deg,#6366F1,#818CF8);"></div></div></div>
+            <div class="race-item"><div class="race-top"><span>5위. 신입당원 교육</span><span>29.9% (64명)</span></div><div class="race-track"><div class="race-fill" data-bar-pct="47.4" style="background:linear-gradient(90deg,#64748B,#94A3B8);"></div></div></div>
+          </div>
+          <div class="chart-frame"><img src="assets/images/survey-2027/fig07_stat_topic_cooccurrence_heatmap.png" alt="동시선택 패키지 히트맵" onclick="openZoom(this.src)" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: 전 세대 단계별 실습 선호 (LIGHT) -->
+    <section class="slide slide-light" data-act="act2" data-act-name="2막 · 무엇을 배울까" data-title="초보도 고수도 직접 해보고 싶어요! 단계별 실습 74.3% 압도">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 05 · HANDS-ON PARADOX</div>
+        <h2 class="s-title reveal d2">초보도 고수도 "직접 해보고 싶어요!" — 단계별 실습 74.3%</h2>
+        <p class="s-sub reveal d3">'시니어·초보자는 이론만 원할 것'이라는 편견을 깬 압도적 실증 반전 (집단 간 유의차 없음 p=0.148)</p>
+        <div class="two-col reveal d4">
+          <div class="chart-frame"><img src="assets/images/survey-2027/fig10_stat_ai_tier_x_format_mosaic.png" alt="AI 숙련도별 실습 선호 모자이크" onclick="openZoom(this.src)" /></div>
+          <div class="point-stack">
+            <div class="p-card"><h4>🏆 단계별 실습(74.3%) vs 1회성 이론(18.7%)</h4><p>당원 4명 중 3명이 눈으로 듣기만 하는 특강이 아니라 <b>직접 손으로 따라 하고 결과물을 만드는 실습형 교육</b>을 선택했습니다.</p></div>
+            <div class="p-card teal"><h4>🌟 60대 이상 시니어 실습 선호 75.7%!</h4><p>20~40대(72.6%)보다 60대 이상 시니어의 실습 열의가 더 높게 나타났으며, AI 미경험자도 <b>66.7%</b>가 단계별 실습을 희망했습니다.</p></div>
+            <div class="p-card amber"><h4>📱 스마트폰 중심 쉽고 친절한 실습 설계</h4><p>복잡한 PC 설치 없이 내 손안의 스마트폰으로 바로 뉴스 요약·안부글·카드뉴스를 만들어 보는 재미있는 실습으로 구성합니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: 디지털 양극화 해결 투트랙 분반 (LIGHT) -->
+    <section class="slide slide-light" data-act="act2" data-act-name="2막 · 무엇을 배울까" data-title="누구도 소외되지 않게: 디지털 양극화 해결 수준별 투트랙 분반">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 06 · DIGITAL DIVIDE SOLUTION</div>
+        <h2 class="s-title reveal d2">누구도 소외되지 않게: 수준별 '투트랙(Two-Track) 분반'</h2>
+        <p class="s-sub reveal d3">주 3시간+ 상시 활용군(41.8%)과 저활용·미경험군(58.2%)의 맞춤형 눈높이 설계</p>
+        <div class="two-col reveal d4">
+          <div class="chart-frame"><img src="assets/images/survey-2027/fig08_stat_ai_usage_divide.png" alt="AI 활용 격차" onclick="openZoom(this.src)" /></div>
+          <div class="point-stack">
+            <div class="p-card teal"><h4>🌱 [트랙 A] 시니어·왕초보 스마트폰 입문반 (58.2% 대상)</h4><p>청년 당원 멘토가 <b>1:5로 곁에서 동행</b>하며 앱 설치, 3줄 뉴스 요약, 유튜브 가짜뉴스 판별까지 천천히 함께합니다.</p></div>
+            <div class="p-card"><h4>🚀 [트랙 B] 고숙련·실전 크리에이터 심화반 (41.8% 대상)</h4><p>이미 AI를 능숙히 쓰는 89명+ 선도 당원을 대상으로 <b>정책제안서 자동화·AI 포스터·60초 숏폼 영상</b> 제작을 완성합니다.</p></div>
+            <div class="p-card amber"><h4>🔁 48시간 내 복습 VOD 아카이브</h4><p>수업 후 잊어버리지 않도록 시당 플랫폼에 <b>10분 핵심 요약 복습 영상</b>을 상시 탑재합니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: 강의실의 벽을 허물다 (LIGHT) -->
+    <section class="slide slide-light" data-act="act3" data-act-name="3막 · 언제·어디서" data-title="강의실의 벽을 허물다: 80.4%가 선택한 하이브리드 & 유튜브">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 07 · OMNI-CHANNEL DELIVERY</div>
+        <h2 class="s-title reveal d2">강의실의 벽을 허물다: 80.4%가 원한 '하이브리드 & 유튜브'</h2>
+        <p class="s-sub reveal d3">세대별 채널 선호 유의차 확인(p=0.001) — 60대+ 시니어 47.3%가 원클릭 유튜브 라이브 선호</p>
+        <div class="two-col reveal d4">
+          <div class="chart-frame"><img src="assets/images/survey-2027/fig09_stat_channel_time_primetime.png" alt="전달 채널 및 시간대 히트맵" onclick="openZoom(this.src)" /></div>
+          <div class="point-stack">
+            <div class="p-card"><h4>🌐 온라인·병행 수용 80.4% (172명)</h4><p>온·오프 병행(49.1%) + 순수 온라인 실시간(31.3%)! 오프라인 대면만 열면 전체 당원의 8할이 참여 제약을 겪습니다.</p></div>
+            <div class="p-card teal"><h4>📺 시니어 47.3% "원클릭 유튜브 실시간이 좋아요!"</h4><p>2040·50대는 병행 선택(55~63%)을, 60대+ 시니어는 이동 부담 없는 <b>유튜브 실시간 중계</b>를 가장 선호했습니다.</p></div>
+            <div class="p-card amber"><h4>✅ 2027 전 강좌 '100% 하이브리드' 의무화</h4><p>현장 강의 + 유튜브 원클릭 라이브 + Zoom 양방향 실습룸을 동시에 열어 100% 전 당원을 포용합니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: 인터랙티브 울산 6개 지역위원회 클릭 맵 (LIGHT) -->
+    <section class="slide slide-light" data-act="act3" data-act-name="3막 · 언제·어디서" data-title="우리 동네는 어떨까? 울산 6개 지역위원회 인터랙티브 클릭 맵">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 08 · INTERACTIVE REGIONAL MAP (클릭해 보세요!)</div>
+        <h2 class="s-title reveal d2">우리 동네는 어떨까? 울산 6개 지역위원회 인터랙티브 탐색</h2>
+        <p class="s-sub reveal d3">도심권(36.6%) vs 외곽·산단권(19.0%) 오프라인 대면 선호 절반 급감 (p=0.017) — 지역을 클릭해 맞춤 계획을 확인하세요!</p>
+        <div class="region-grid reveal d4">
+          <button class="reg-btn active" data-reg="북구"><div class="rn">🏭 북구 지역위</div><div class="rc">52명 (24.3% · 1위)</div></button>
+          <button class="reg-btn" data-reg="울주군"><div class="rn">⛰️ 울주군 지역위</div><div class="rc">39명 (18.2% · 2위)</div></button>
+          <button class="reg-btn" data-reg="남구갑"><div class="rn">🏛️ 남구갑 지역위</div><div class="rc">36명 (16.8% · 3위)</div></button>
+          <button class="reg-btn" data-reg="중구"><div class="rn">🏘️ 중구 지역위</div><div class="rc">29명 (13.6% · 4위)</div></button>
+          <button class="reg-btn" data-reg="동구"><div class="rn">⚓ 동구 지역위</div><div class="rc">25명 (11.7% · 5위)</div></button>
+          <button class="reg-btn" data-reg="남구을"><div class="rn">🚀 남구을 지역위</div><div class="rc">17명 (7.9% · 6위)</div></button>
+          <button class="reg-btn" data-reg="잘모름" style="border-style:dashed;border-color:#EF4444;"><div class="rn" style="color:#B91C1C;">❓ 잘 모름 (온보딩)</div><div class="rc" style="color:#DC2626;">16명 (7.5%)</div></button>
+          <button class="reg-btn" onclick="openZoom('assets/images/survey-2027/fig05_info_ulsan_regional_map.png')" style="background:#EFF6FF;border-color:#004EA2;"><div class="rn">🗺️ 전체 권역 인포그래픽</div><div class="rc">크게 확대 보기 🔍</div></button>
+        </div>
+        <div class="reg-detail reveal d5">
+          <div>
+            <div style="font-size:0.78rem;color:#7DD3FC;font-weight:800;margin-bottom:4px;">선택한 지역위원회 맞춤 분석 & 2027 실행 약속</div>
+            <h3 id="regTitle" style="font-size:1.28rem;font-weight:900;margin-bottom:8px;">북구 지역위원회 (최다 참여 1위)</h3>
+            <p id="regPlan" style="font-size:0.9rem;line-height:1.55;color:#E2E8F0;">북구 산업·주거벨트 맞춤형 '찾아가는 AI 실무·창업 순회특강' 및 전 강좌 복습 VOD 아카이브 우선 지원</p>
+          </div>
+          <div class="reg-metrics">
+            <div class="rm-box"><div class="v" id="regCnt">52명 (24.3%)</div><div class="k">참여 규모</div></div>
+            <div class="rm-box"><div class="v" id="regAi">63.5%</div><div class="k">AI 특강 관심</div></div>
+            <div class="rm-box"><div class="v" id="regOff">17.3% (최저)</div><div class="k">대면 선호율</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: 시간대 & 여성 평일 오전 브런치 (LIGHT) -->
+    <section class="slide slide-light" data-act="act3" data-act-name="3막 · 언제·어디서" data-title="언제 만나면 좋을까요? 평일 저녁·주말 + 여성 특화 평일 오전 브런치">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 09 · PRIME-TIME & GENDER INSIGHT</div>
+        <h2 class="s-title reveal d2">언제 만나면 좋을까요? 평일 저녁·주말 + '평일 오전 브런치'</h2>
+        <p class="s-sub reveal d3">여성 당원의 평일 오전 선호율(29.8%), 남성(13.1%)의 2.27배 통계적 입증 (p=0.0028)</p>
+        <div class="two-col reveal d4">
+          <div class="chart-frame"><img src="assets/images/survey-2027/fig11_stat_age_gender_dumbbell.png" alt="성별·세대별 수요 격차 덤벨 플롯" onclick="openZoom(this.src)" /></div>
+          <div class="point-stack">
+            <div class="p-card"><h4>🌙 양대 주력 프라임타임 (전체 70% 편성)</h4><p><b>평일 저녁 19:00 (48.1%)</b>과 <b>주말 오후 14:00 (43.0%)</b>에 핵심 정규 강좌를 집중 배치합니다.</p></div>
+            <div class="p-card teal"><h4>☕ [신설] 월 1회 '평일 오전 10:30 브런치 아카데미'</h4><p>여성 당원의 평일 오전 수요(29.8%)와 당헌·당규(54.8%)·신입교육(36.9%) 열의를 반영한 열린 인문·AI 오전반을 개설합니다.</p></div>
+            <div class="p-card amber"><h4>🚐 분기별 찾아가는 외곽 순회 슬롯 (15%)</h4><p>울주군·동구·북구 권역별 주말·저녁 순회 특강으로 이동 불편을 완전히 해소합니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 5대 페르소나 3D 플립 카드 & 10초 미니 진단 (LIGHT) -->
+    <section class="slide slide-light" data-act="act4" data-act-name="4막 · 당원의 목소리" data-title="나는 어떤 당원 학습자일까? 5대 페르소나 3D 플립 카드 & 10초 진단">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 10 · 3D FLIP PERSONAS & MINI TEST (카드를 클릭해 뒤집어 보세요!)</div>
+        <h2 class="s-title reveal d2">나는 어떤 당원 학습자일까? 5대 페르소나 3D 카드</h2>
+        <p class="s-sub reveal d3">카드를 클릭하면 뒷면(2027 추천 강좌)이 3D 회전합니다 · 아래 10초 버튼으로 내 유형도 찾아보세요!</p>
+        <div class="flip-grid reveal d4">
+          <div class="flip-card" data-p="p1"><div class="flip-inner">
+            <div class="flip-front"><span class="flip-hint">클릭해서 뒤집기 ↻</span><div><div style="font-size:0.76rem;opacity:0.85;">PERSONA 1 · 최대 주력</div><div style="font-size:1.05rem;font-weight:900;margin:3px 0;">AI·AX 디지털 선도형</div><div style="font-size:1.35rem;font-weight:900;color:#7DD3FC;">35.5% (76명)</div></div><div style="font-size:0.74rem;">주 3시간+ AI 고숙련 활용</div></div>
+            <div class="flip-back"><div style="font-size:0.76rem;font-weight:800;color:#004EA2;">★ 2027 맞춤 강좌</div><div style="font-size:0.86rem;font-weight:800;color:#002C5F;">디지털 크리에이터 100인 사관학교</div><div style="font-size:0.76rem;color:#334155;">숏폼 영상 · 인포그래픽 · AI 에이전트 실전반 직행!</div></div>
+          </div></div>
+          <div class="flip-card" data-p="p3"><div class="flip-inner">
+            <div class="flip-front t2"><span class="flip-hint">클릭해서 뒤집기 ↻</span><div><div style="font-size:0.76rem;opacity:0.85;">PERSONA 2 · 핵심 허리</div><div style="font-size:1.05rem;font-weight:900;margin:3px 0;">당무·AI 융합 중추형</div><div style="font-size:1.35rem;font-weight:900;color:#A7F3D0;">22.4% (48명)</div></div><div style="font-size:0.74rem;">20~50대 실습 의지 100%</div></div>
+            <div class="flip-back"><div style="font-size:0.76rem;font-weight:800;color:#00897B;">★ 2027 맞춤 강좌</div><div style="font-size:0.86rem;font-weight:800;color:#002C5F;">스마트 당원 AI·정책 실무반</div><div style="font-size:0.76rem;color:#334155;">평일 저녁 하이브리드! 문서 자동화 & AI 조례·정책제안서</div></div>
+          </div></div>
+          <div class="flip-card" data-p="p2"><div class="flip-inner">
+            <div class="flip-front t3"><span class="flip-hint">클릭해서 뒤집기 ↻</span><div><div style="font-size:0.76rem;opacity:0.85;">PERSONA 3 · 열정 시니어</div><div style="font-size:1.05rem;font-weight:900;margin:3px 0;">스마트 시니어 입문형</div><div style="font-size:1.35rem;font-weight:900;color:#E0F2FE;">17.3% (37명)</div></div><div style="font-size:0.74rem;">60대+ 단계별 실습 희망 100%</div></div>
+            <div class="flip-back"><div style="font-size:0.76rem;font-weight:800;color:#0284C7;">★ 2027 맞춤 강좌</div><div style="font-size:0.86rem;font-weight:800;color:#002C5F;">시니어 스마트폰 AI 첫걸음반</div><div style="font-size:0.76rem;color:#334155;">청년 멘토 1:5 동행 + 유튜브 가짜뉴스 판별 + 복습 VOD</div></div>
+          </div></div>
+          <div class="flip-card" data-p="p4"><div class="flip-inner">
+            <div class="flip-front t4"><span class="flip-hint">클릭해서 뒤집기 ↻</span><div><div style="font-size:0.76rem;opacity:0.85;">PERSONA 4 · 정통 당성</div><div style="font-size:1.05rem;font-weight:900;margin:3px 0;">당헌·정치현안 집중형</div><div style="font-size:1.35rem;font-weight:900;color:#E2E8F0;">18.2% (39명)</div></div><div style="font-size:0.74rem;">당헌·정치특강 95% 집중</div></div>
+            <div class="flip-back"><div style="font-size:0.76rem;font-weight:800;color:#334155;">★ 2027 맞춤 강좌</div><div style="font-size:0.86rem;font-weight:800;color:#002C5F;">울산민주 정치학교 정통반</div><div style="font-size:0.76rem;color:#334155;">개정 강령·당헌·당규 특강 & 중진 초청 타운홀 정무 토론</div></div>
+          </div></div>
+          <div class="flip-card" data-p="p5"><div class="flip-inner">
+            <div class="flip-front t5"><span class="flip-hint">클릭해서 뒤집기 ↻</span><div><div style="font-size:0.76rem;opacity:0.85;">PERSONA 5 · 외연 교량</div><div style="font-size:1.05rem;font-weight:900;margin:3px 0;">인문·문화 개방소통형</div><div style="font-size:1.35rem;font-weight:900;color:#FEF3C7;">6.5% (14명)</div></div><div style="font-size:0.74rem;">여성 50% · 문화교양 100%</div></div>
+            <div class="flip-back"><div style="font-size:0.76rem;font-weight:800;color:#B45309;">★ 2027 맞춤 강좌</div><div style="font-size:0.86rem;font-weight:800;color:#002C5F;">열린 시민 인문·명사 특강</div><div style="font-size:0.76rem;color:#334155;">평일 오전 브런치 & 가족·이웃과 함께하는 인문·역사·심리 강연</div></div>
+          </div></div>
+        </div>
+        <div class="quiz-bar reveal d5">
+          <div>
+            <div style="font-size:0.8rem;font-weight:800;color:#002C5F;margin-bottom:5px;">🎯 10초 미니 진단 — 지금 나에게 가장 가까운 문장을 눌러 보세요!</div>
+            <div class="q-opts">
+              <button class="q-chip" data-persona="p1">AI를 이미 자주 써요 (콘텐츠 제작 희망)</button>
+              <button class="q-chip" data-persona="p3">일·당무에 AI와 정책을 함께 배우고 싶어요</button>
+              <button class="q-chip" data-persona="p2">시니어인데 스마트폰 AI를 처음부터 배우고 싶어요</button>
+              <button class="q-chip" data-persona="p4">당헌·당규와 정치 현안 토론이 제일 중요해요</button>
+              <button class="q-chip" data-persona="p5">인문·역사·문화 명사 특강을 편하게 듣고 싶어요</button>
+            </div>
+          </div>
+          <div id="quizResult" class="q-res">위 버튼을 누르면 추천 강좌가 나타납니다!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 초청 희망 강사 드림 라인업 (LIGHT) -->
+    <section class="slide slide-light" data-act="act4" data-act-name="4막 · 당원의 목소리" data-title="당원이 직접 뽑은 드림 라인업: 초청 희망 강사 Top 12 & 4:3:3">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 11 · DREAM SPEAKER LINEUP</div>
+        <h2 class="s-title reveal d2">당원이 직접 뽑은 드림 라인업: 정계(40) · AI석학(30) · 인문명사(30)</h2>
+        <p class="s-sub reveal d3">자유서술 180건 분석 — 비정치인 단독 1위 '하정우(AI 전문가 9건)' 및 각계 최고 석학 고른 요청</p>
+        <div class="chart-frame reveal d4"><img src="assets/images/survey-2027/fig16_info_speaker_portfolio_agendas.png" alt="3각 균형 강사 포트폴리오" style="max-height:60vh;" onclick="openZoom(this.src)" /></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 당원이 직접 만든 5대 신규 의제 (LIGHT) -->
+    <section class="slide slide-light" data-act="act4" data-act-name="4막 · 당원의 목소리" data-title="당원이 만든 커리큘럼: 딥페이크 판별부터 지방자치·민생복지까지">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 12 · BOTTOM-UP MEMBER AGENDAS</div>
+        <h2 class="s-title reveal d2">당원이 직접 만든 커리큘럼: 5대 상향식 신규 의제</h2>
+        <p class="s-sub reveal d3">유효 자유서술 180건에서 발굴해 2027년 신규 강좌에 즉시 반영한 생생한 현장 목소리</p>
+        <div class="two-col reveal d4">
+          <div class="chart-frame"><img src="assets/images/survey-2027/fig15_stat_qualitative_speakers_top15.png" alt="자유서술 범주 및 강사 랭킹" onclick="openZoom(this.src)" /></div>
+          <div class="point-stack">
+            <div class="p-card"><h4>🛡️ [신설 M01] AI 딥페이크·유튜브 가짜뉴스 판별 실습</h4><p>"AI 조작 영상과 무분별한 유튜브 허위정보를 구별하는 법을 가르쳐 달라"는 당원 요청을 즉시 정규 강좌화!</p></div>
+            <div class="p-card teal"><h4>🏛️ [신설 M02] 지방자치·조례·예산 & AI 정책제안서</h4><p>주민 목소리가 조례와 예산에 반영되는 실제 과정과 생성형 AI로 지역 현안 정책제안서를 쓰는 실전 훈련!</p></div>
+            <div class="p-card amber"><h4>🤝 울산 미래(에너지·도시재생) & 약자 민생복지</h4><p>시니어·장애인·경력단절 여성 일자리 대책 및 여성 강연자 초청 확대로 더불어민주당다운 따뜻한 교육 실현!</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 쓴소리도 소중히 — 3단계 공정 강사검증 거버넌스 (LIGHT) -->
+    <section class="slide slide-light" data-act="act4" data-act-name="4막 · 당원의 목소리" data-title="쓴소리도 소중히 담았습니다: 비계파·공정 강사 사전검증 3단계 약속">
+      <div class="slide-inner">
+        <div class="kicker reveal d1" style="background:#FEE2E2;color:#991B1B;border-color:#FCA5A5;">SLIDE 13 · TRUST & GOVERNANCE PROMISE</div>
+        <h2 class="s-title reveal d2">쓴소리도 소중히 담았습니다: '3단계 공정 강사검증' 약속</h2>
+        <p class="s-sub reveal d3">당내 통합(14건) · 논란 인사 배제(7건) · AI 교육 명분 소통(3건) 요구를 제도화했습니다</p>
+        <div class="chart-frame reveal d4"><img src="assets/images/survey-2027/fig17_figma_speaker_governance_flow.png" alt="3단계 강사 사전검증 거버넌스" style="max-height:60vh;" onclick="openZoom(this.src)" /></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: 2027년 이렇게 확 바뀝니다 (LIGHT) -->
+    <section class="slide slide-light" data-act="act5" data-act-name="5막 · 2027 비전" data-title="2027년 이렇게 확 바뀝니다: 기존 계획 신호등 평가 & Tier 재편">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 14 · STRATEGIC GAP ANALYSIS</div>
+        <h2 class="s-title reveal d2">2027년 이렇게 확 바뀝니다: 기존 운영계획 신호등 업그레이드</h2>
+        <p class="s-sub reveal d3">어려운 전문 개발 코딩은 과감히 덜어내고, 실생활·당무·팩트체크 중심으로 전면 재설계</p>
+        <div class="chart-frame reveal d4"><img src="assets/images/survey-2027/fig18_info_gap_analysis_traffic_light.png" alt="기존 계획 신호등 평가 보드" style="max-height:60vh;" onclick="openZoom(this.src)" /></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: 2027 연간 3-Track 마스터 로드맵 (LIGHT) -->
+    <section class="slide slide-light" data-act="act5" data-act-name="5막 · 2027 비전" data-title="2027 연간 3-Track 로드맵 & 디지털 크리에이터 100인 양성">
+      <div class="slide-inner">
+        <div class="kicker reveal d1">SLIDE 15 · 2027 MASTER ROADMAP</div>
+        <h2 class="s-title reveal d2">2027 연간 3-Track 로드맵 & '디지털 크리에이터 100인'</h2>
+        <p class="s-sub reveal d3">1분기 온보딩 ➔ 2분기 외곽 순회·브런치 ➔ 3분기 크리에이터 100인 ➔ 4분기 2028 총선 필승 체제</p>
+        <div class="chart-frame reveal d4"><img src="assets/images/survey-2027/fig20_info_2027_master_roadmap.png" alt="2027 연간 마스터 로드맵" style="max-height:60vh;" onclick="openZoom(this.src)" /></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: 피날레 (DARK) -->
+    <section class="slide slide-dark" data-act="act5" data-act-name="5막 · 2027 비전" data-title="피날레: 깨어있는 당원, 실력 있는 민주당, 승리하는 울산시당!">
+      <div class="aurora-wrap"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+      <div class="slide-inner" style="text-align:center;">
+        <div class="kicker reveal d1">🎉 THANK YOU · 2027 더불어민주당 울산광역시당 교육연수위원회</div>
+        <h2 class="cover-h1 reveal d2" style="margin-bottom:14px;">깨어있는 당원, 실력 있는 민주당,<br /><span class="kinetic-grad">승리하는 울산시당!</span></h2>
+        <p class="cover-p reveal d3" style="max-width:780px;margin:0 auto 24px;">
+          "1443년 세종대왕께서 훈민정음으로 백성의 눈을 틔웠듯,<br />
+          2027년 우리는 AI와 당원 주권을 모두의 무기로 삼아 '모두가 잘 사는 대동세상'을 열겠습니다."<br />
+          <strong style="color:#7DD3FC;">— 더불어민주당 울산광역시당 교육연수위원장 정우진</strong>
+        </p>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;" class="reveal d4">
+          <a href="/survey-2027" class="start-tour-btn" style="text-decoration:none;animation:none;">📄 정식 정책평가보고서 전문 보기</a>
+          <a href="assets/docs/2027_ulsan_party_edu_survey_report.pdf" download class="start-tour-btn" style="text-decoration:none;animation:none;background:linear-gradient(135deg,#00897B,#059669);">📥 58쪽 화보형 PDF 다운로드</a>
+          <a href="assets/docs/2027_ulsan_party_edu_survey_slides.pptx" download class="start-tour-btn" style="text-decoration:none;animation:none;background:linear-gradient(135deg,#D97706,#B45309);">📊 16장 PPTX 발표자료 다운로드</a>
+        </div>
+        <div style="margin-top:20px;font-size:0.84rem;color:#94A3B8;" class="reveal d5">
+          소중한 의견을 보내주신 214명의 울산 당원 동지 여러분께 깊이 감사드립니다 · 2027년 1월 발행
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 진행률 바 -->
+  <div class="progress-line"><div id="progressFill" class="progress-fill"></div></div>
+
+  <!-- 하단 여성 아나운서 음성 플레이어 & 자막 바 -->
+  <footer class="bottom-bar">
+    <div id="subtitleStrip" class="subtitle-strip">🎙️ [아나운서 해설] 재생 버튼을 누르면 여성 아나운서의 친절한 음성 설명이 시작됩니다.</div>
+    <div class="controls-row">
+      <div class="audio-ctrl">
+        <button id="btnPlayAudio" class="play-btn">▶ 여성 음성 듣기</button>
+        <div id="eqBars" class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <button id="btnAutoTour" class="tbtn" title="해설 종료 시 다음 슬라이드 자동 전환">🎬 자동 투어 OFF</button>
+        <button id="btnSpeed" class="tbtn" title="음성 재생 속도 변경">⚡ 1.0x 표준</button>
+        <button id="btnToggleSub" class="tbtn">💬 자막 ON</button>
+        <button id="btnToggleSfx" class="tbtn">🔔 효과음 ON</button>
+      </div>
+      <div class="nav-ctrl">
+        <button id="btnPrev" class="nav-arrow">◀ 이전</button>
+        <span id="slideCounter" class="slide-counter">1 / 16</span>
+        <button id="btnNext" class="nav-arrow">다음 ▶</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 전체 16장 목차 모달 -->
+  <div id="overviewModal" class="modal-bg">
+    <div class="ov-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="color:#002C5F;font-size:1.1rem;font-weight:900;">🗺️ 전체 16장 슬라이드 한눈에 보기 (클릭하여 바로 이동)</h3>
+        <button id="btnCloseOv" style="background:#002C5F;color:#FFF;border:none;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:700;">닫기 ✕</button>
+      </div>
+      <div id="ovGrid" class="ov-grid"></div>
+    </div>
+  </div>
+
+  <!-- 이미지 확대 라이트박스 -->
+  <div id="lbModal" class="modal-bg" style="cursor:zoom-out;">
+    <img id="lbImg" class="lb-img" src="" alt="확대 보기" />
+  </div>
+
+  <script src="js/survey-2027-slides.js"></script>
+</body>
+</html>
